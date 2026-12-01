@@ -25,7 +25,8 @@ export type MockScenario =
   | 'waitlisted'
   | 'pending_review'
   | 'failed_quota_full'
-  | 'failed_closed';
+  | 'failed_closed'
+  | 'network_error';
 
 const SCENARIO_RESPONSE: Record<MockScenario, EnrollResponse> = {
   registered: {
@@ -63,7 +64,18 @@ const SCENARIO_RESPONSE: Record<MockScenario, EnrollResponse> = {
     waitlist_position: null,
     trace_id: 'tr-closed-0913',
   },
+  // network_error 不走正常响应：submitEnrollment 直接抛错，响应表里不出现。
+  network_error: {
+    registration_id: '',
+    registration_state: 'failed',
+    signup_state: 'network_error',
+    waitlist_position: null,
+    trace_id: '',
+  },
 };
+
+/** 提交阶段直接失败的场景：用于演示「提交未成功 → 按钮恢复可点 → 重新提交」。 */
+export const NETWORK_ERROR_MESSAGE = '网络连接已中断，请稍后重试';
 
 export function createMockEnrollClient(options: {
   scenario: MockScenario;
@@ -76,6 +88,9 @@ export function createMockEnrollClient(options: {
   return {
     async submitEnrollment(call: EnrollCall): Promise<EnrollResponse> {
       received.push({ idempotencyKey: call.idempotencyKey, payload: { ...call.payload } });
+      if (options.scenario === 'network_error') {
+        throw new Error(NETWORK_ERROR_MESSAGE);
+      }
       const cached = settled.get(call.idempotencyKey);
       if (cached) {
         // 服务端幂等：同 key 直接重放首次结果，不产生第二次业务写入。

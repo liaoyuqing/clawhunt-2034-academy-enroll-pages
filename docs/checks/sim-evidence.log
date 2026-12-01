@@ -1,0 +1,102 @@
+# 真实模拟器取证（miniprogram-automator 驱动 微信开发者工具 模拟器）
+# 通道: ws://<auto 端点>
+# 开始: 2026-12-01T09:28:19.935Z  结束: 2026-12-01T09:33:13.557Z
+# 每个状态一个独立会话，失败按状态重试，最多 3 次
+
+[phase] confirm-entitlement-unchecked ok attempts=1
+[phase] confirm-free-unchecked ok attempts=1
+[phase] confirm-free-checked ok attempts=1
+[phase] confirm-terms-sheet ok attempts=1
+[phase] confirm-entitlement-checked ok attempts=1
+[phase] confirm-guest-visitor ok attempts=1
+[phase] confirm-submitting ok attempts=1
+[phase] confirm-submit-success ok attempts=1
+[phase] confirm-submit-failed ok attempts=1
+[phase] rapid-click ok attempts=1
+[phase] result-registered ok attempts=1
+[phase] result-registered-subscribed ok attempts=1
+[phase] result-waitlisted ok attempts=1
+[phase] result-pending-review ok attempts=1
+[phase] result-failed-quota-full ok attempts=1
+[phase] result-failed-signup-closed ok attempts=1
+
+PASS	AC1	权益课出现权益提示	expected=true	actual=true
+PASS	AC1	权益提示文案	expected=本次报名将使用 1 门会籍权益，剩余 5 门	actual=本次报名将使用 1 门会籍权益，剩余 5 门
+PASS	AC1	审核课期出现审核提示	expected=true	actual=true
+PASS	AC1	审核提示文案	expected=提交后需运营审核	actual=提交后需运营审核
+PASS	AC1	会员报名人展示姓名与企业简称	expected=林知远 · 衡石科技	actual=林知远 · 衡石科技
+PASS	AC1	免费取消小时数取自接口	expected=开课前 24 小时前可免费取消	actual=开课前 24 小时前可免费取消
+PASS	AC2	未勾选时提交按钮不可点	expected=true	actual=true
+PASS	AC2	未勾选时按钮文案	expected=确认报名	actual=确认报名
+PASS	AC1	免费课不出现权益提示	expected=false	actual=false
+PASS	AC1	免费课权益提示文案为空	expected=null	actual=null
+PASS	AC1	免费课不出现审核提示	expected=false	actual=false
+PASS	AC1	免费课取消小时数取自接口	expected=开课前 48 小时前可免费取消	actual=开课前 48 小时前可免费取消
+PASS	AC1	免费课计价方式	expected=free	actual=free
+PASS	AC2	免费课未勾选时按钮不可点	expected=true	actual=true
+PASS	AC2	免费课勾选后按钮可点	expected=false	actual=false
+PASS	AC2	免费课勾选态为真	expected=true	actual=true
+PASS	AC1	免费课勾选后仍无权益提示	expected=false	actual=false
+PASS	AC2	点《学员须知》打开弹层	expected=true	actual=true
+PASS	AC2	弹层正文非空	expected=true	actual=true
+PASS	AC2	点我已阅读关闭弹层	expected=false	actual=false
+PASS	AC1	权益课勾选后权益提示仍在	expected=true	actual=true
+PASS	AC2	权益课勾选后按钮可点	expected=false	actual=false
+PASS	AC1	非会员只显示手机号尾号	expected=手机号尾号 6937	actual=手机号尾号 6937
+PASS	AC1	非会员报名人标签带授权说明	expected=报名人（授权手机号）	actual=报名人（授权手机号）
+PASS	AC2	提交中按钮文案	expected=提交中	actual=提交中
+PASS	AC2	提交中按钮 loading	expected=true	actual=true
+PASS	AC2	提交中按钮不可点	expected=true	actual=true
+PASS	AC2	截图期间请求仍在途	expected=提交中	actual=提交中
+PASS	AC2	提交成功后自动进入结果页	expected=pages/academy/enroll/result/result	actual=pages/academy/enroll/result/result
+PASS	AC2	跳转后结果页按返回状态渲染	expected=报名成功	actual=报名成功
+PASS	AC2	提交失败出现失败提示	expected=true	actual=true
+PASS	AC2	失败提示文案	expected=提交未成功：网络连接已中断，请稍后重试	actual=提交未成功：网络连接已中断，请稍后重试
+PASS	AC2	失败后按钮恢复可点	expected=false	actual=false
+PASS	AC2	失败后按钮文案变重新提交	expected=重新提交	actual=重新提交
+PASS	AC3	连点 3 次后 mock 只收到 1 次请求	expected=1	actual=1
+PASS	AC3	连点过程中按钮进入提交中	expected=提交中	actual=提交中
+PASS	AC3	连点过程中按钮不可点	expected=true	actual=true
+PASS	AC3	连点 1 秒后 mock 仍只收到 1 次请求	expected=1	actual=1
+PASS	AC3	整个在途窗口内 mock 始终只收到 1 次请求	expected=1	actual=1
+PASS	AC3	整段流程只用一个幂等键	expected=7ea0a713-fe91-44df-a571-55e1a3cfac8e	actual=7ea0a713-fe91-44df-a571-55e1a3cfac8e
+PASS	AC4	报名成功标题	expected=报名成功	actual=报名成功
+PASS	AC4	报名成功引导订阅课前提醒	expected=true	actual=true
+PASS	AC4	报名成功语气	expected=success	actual=success
+PASS	AC4	点订阅后状态切换	expected=true	actual=true
+PASS	AC4	已开启时按钮文案	expected=已开启课前提醒	actual=已开启课前提醒
+PASS	AC4	候补成功标题	expected=候补成功	actual=候补成功
+PASS	AC4	候补位次文案	expected=候补位次 第 3 位	actual=候补位次 第 3 位
+PASS	AC4	候补成功语气	expected=waitlist	actual=waitlist
+PASS	AC4	待审核标题	expected=已提交待审核	actual=已提交待审核
+PASS	AC4	待审核语气	expected=pending	actual=pending
+PASS	AC4	失败态标题	expected=报名未完成	actual=报名未完成
+PASS	AC4	失败原因取自 signup_state	expected=名额已满且候补队列已达上限	actual=名额已满且候补队列已达上限
+PASS	AC4	失败态提供返回详情按钮	expected=返回课程详情	actual=返回课程详情
+PASS	AC4	第二条失败文案随 signup_state 变化	expected=该课期报名已截止，可查看后续期次	actual=该课期报名已截止，可查看后续期次
+
+# 连点试验（页面级，真实点击事件）
+taps=3 burst_ms=5 idempotency_key=7ea0a713-fe91-44df-a571-55e1a3cfac8e
+inFlight(+80ms): {"btn":"提交中","disabled":true,"loading":true,"count":1}
+afterBurst(+480ms): {"btn":"提交中","count":1}
+stillOne(+1080ms): {"btn":"提交中","count":1}
+
+# 截图
+sim-01-confirm-entitlement-unchecked.png	488x1052	130781B	权益课未勾选：权益提示与审核提示同在，提交按钮置灰
+sim-02-confirm-free-unchecked.png	488x1052	111993B	免费课未勾选：整行权益提示不存在，取消为 48 小时
+sim-03-confirm-free-checked.png	488x1052	114162B	免费课已勾选：按钮变可用主色，页面仍无权益提示
+sim-04-confirm-terms-sheet.png	488x1052	177107B	《学员须知》底部弹层：正文与我已阅读按钮，背景压暗
+sim-05-confirm-entitlement-checked.png	488x1052	132827B	权益课已勾选：按钮可用，权益提示仍在
+sim-06-confirm-guest-visitor.png	488x1052	132573B	非会员：报名人一栏只出现授权手机号后 4 位
+sim-07-confirm-submitting.png	488x1052	161490B	点按提交后按钮进入提交中并置灰，请求在途
+sim-07b-result-after-submit.png	488x1052	51635B	同一条流程走到底：提交成功后进入结果页（registered）
+sim-08-confirm-submit-failed.png	488x1052	143946B	提交失败：展示失败原因，按钮恢复可点并变重新提交
+sim-09-confirm-rapid-click-settled.png	488x1052	161442B	连点 3 次后的页面：按钮处于提交中，只发出过一次请求
+sim-10-result-registered.png	488x1052	52925B	结果页 registered：报名成功与订阅课前提醒
+sim-11-result-registered-subscribed.png	488x1052	50763B	结果页 registered：订阅课前提醒后的已开启态
+sim-12-result-waitlisted.png	488x1052	46778B	结果页 waitlisted：候补成功与候补位次 第 3 位
+sim-13-result-pending-review.png	488x1052	42855B	结果页 pending_review：已提交待审核
+sim-14-result-failed-quota-full.png	488x1052	49852B	结果页 failed / quota_full：失败原因与返回课程详情
+sim-15-result-failed-signup-closed.png	488x1052	53439B	结果页 failed / signup_closed：文案随 signup_state 变化
+
+SUMMARY phases=16 ok=16 shots=16 assertions=54 passed=54 failed=0

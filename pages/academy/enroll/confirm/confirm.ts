@@ -3,7 +3,13 @@ import { buildConfirmView, type ConfirmViewModel } from '../../../../logic/confi
 import { createIdempotencyKey } from '../../../../logic/idempotency';
 import { createGuardState, runGuardedSubmit } from '../../../../logic/submitGuard';
 import type { CourseSession, Registrant } from '../../../../logic/types';
-import { createMockEnrollClient, fetchRegistrant, fetchSessionDetail } from '../../../../mock/enrollClient';
+import {
+  createMockEnrollClient,
+  fetchRegistrant,
+  fetchSessionDetail,
+  type MockEnrollClient,
+  type MockScenario,
+} from '../../../../mock/enrollClient';
 
 interface ConfirmPageData extends ConfirmViewModel {
   loading: boolean;
@@ -13,6 +19,24 @@ interface ConfirmPageData extends ConfirmViewModel {
 interface ConfirmQuery {
   courseId?: string;
   viewer?: string;
+  /** 演示用的 mock 场景开关；缺省走报名成功。 */
+  scenario?: string;
+  /** 演示用的 mock 时延（毫秒），用于把「提交中」这类瞬时状态留出观察窗口。 */
+  latency?: string;
+}
+
+const SCENARIOS: MockScenario[] = [
+  'registered',
+  'waitlisted',
+  'pending_review',
+  'failed_quota_full',
+  'failed_closed',
+  'network_error',
+];
+
+function normalizeScenario(raw?: string): MockScenario {
+  const hit = SCENARIOS.find((item) => item === raw);
+  return hit ?? 'registered';
 }
 
 Page({
@@ -45,10 +69,12 @@ Page({
   registrant: null as Registrant | null,
   guard: createGuardState(false),
   idempotencyKey: '',
+  scenario: 'registered' as MockScenario,
   // 上一次提交的失败提示；null 表示没有失败。放在非渲染字段里，
   // 让 refreshView 在计算视图模型时就拿到它，避免按钮文案与提示错位。
   submitError: null as string | null,
-  enrollClient: createMockEnrollClient({ scenario: 'registered' }),
+  // 在 onLoad 里创建，避免页面实例化时把非简单值挂到页面对象上（开发者工具会告警）。
+  enrollClient: null as MockEnrollClient | null,
 
   onLoad(query: ConfirmQuery) {
     // 幂等键在页面进入时生成一次，整个提交流程复用同一个值。
@@ -56,7 +82,12 @@ Page({
     this.guard = createGuardState(false);
     const viewer = query.viewer === 'visitor' ? 'visitor' : 'member';
     const courseId = query.courseId ?? 'crs-2f7a41';
-    this.enrollClient = createMockEnrollClient({ scenario: 'registered' });
+    this.scenario = normalizeScenario(query.scenario);
+    const latencyMs = Number(query.latency);
+    this.enrollClient = createMockEnrollClient({
+      scenario: this.scenario,
+      ...(Number.isFinite(latencyMs) && latencyMs > 0 ? { latencyMs } : {}),
+    });
     void this.loadDetail(courseId, viewer);
   },
 
@@ -117,6 +148,7 @@ Page({
       outcome = await runGuardedSubmit(this.guard, this.idempotencyKey, (key) => {
         // 闸门已把 submitting 置为 true，这里同步刷新，按钮立刻进入 loading 并置灰。
         this.refreshView();
+        if (!this.enrollClient) throw new Error('报名接口尚未初始化');
         return this.enrollClient.submitEnrollment({
           idempotencyKey: key,
           payload: {

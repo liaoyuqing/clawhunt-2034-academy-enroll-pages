@@ -1,7 +1,7 @@
 # command: node --import ./tools/ts-hook.mjs tools/build-state-html.mjs
 # cwd: <repo root>
 # exit: 0
-# elapsed_ms: 4895
+# elapsed_ms: 4713
 # ---- stdout ----
 rendered confirm-entitlement-unchecked :: fee_mode=entitlement，未勾选须知
 rendered confirm-free-unchecked :: fee_mode=free，未勾选须知

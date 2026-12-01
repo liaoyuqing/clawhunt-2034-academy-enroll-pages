@@ -1,13 +1,13 @@
 # command: python tools/render-states.py
 # cwd: <repo root>
 # exit: 0
-# elapsed_ms: 11542
+# elapsed_ms: 9172
 # ---- stdout ----
 shot shot-01-confirm-entitlement-unchecked.png css=390x844 bytes=167401
 shot shot-02-confirm-free-unchecked.png css=390x844 bytes=144847
-shot shot-03-confirm-entitlement-checked.png css=390x844 bytes=169641
+shot shot-03-confirm-entitlement-checked.png css=390x844 bytes=168163
 shot shot-04-confirm-terms-sheet.png css=390x844 bytes=232868
-shot shot-05-confirm-guest-visitor.png css=390x844 bytes=145687
+shot shot-05-confirm-guest-visitor.png css=390x844 bytes=147946
 shot shot-06-result-registered.png css=390x720 bytes=48367
 shot shot-07-result-waitlisted.png css=390x720 bytes=43893
 shot shot-08-result-pending-review.png css=390x720 bytes=39136

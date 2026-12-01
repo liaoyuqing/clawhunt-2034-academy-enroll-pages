@@ -2,7 +2,7 @@
 
 本目录下全部 15 张 PNG 均为**真实渲染结果**：由 `tools/build-state-html.mjs` 用工程内的 `.wxml` 模板、`.wxss` 样式与真实页面逻辑（`confirm.ts` / `result.ts`）渲染出 HTML，再由 `tools/render-states.py` 调用本机 Microsoft Edge（Chromium 内核，Playwright 驱动，无头模式）按手机视口、2 倍像素密度截图。没有任何一张是手绘示意图、设计稿或外部图片。
 
-**关于微信开发者工具**：本次交付环境里微信开发者工具的桌面进程无法启动（Electron 启动阶段直接崩溃，报 `Failed to load default app`，退出码 2147483651），因此改用上述本地渲染链路取证。渲染复用的是同一份 WXML/WXSS 与同一份页面状态归约逻辑，不改变任何判定路径；换到装有微信开发者工具的机器后，按 `docs/README-RUN.md` 的导入步骤可在模拟器里复现同样的界面。
+**这套图和模拟器那套的关系**：主证据是 `docs/screens-sim/` 下 16 张微信开发者工具模拟器截图（真实模拟器输出，见 `docs/screens-sim/INDEX.md`）。本目录的 15 张是备选链路：同一份 WXML/WXSS 与同一份页面状态归约逻辑渲染成 HTML 后用 Edge 截图，用于在没有开发者工具的机器（如 CI）上复核版式与文案，不改变任何判定路径。两套结论一致；正文引用截图时以 `docs/screens-sim/` 为准。
 
 ## 复现命令
 

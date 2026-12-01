@@ -1,6 +1,6 @@
 {
-  "description": "会员学院报名确认页与结果页（导入时在开发者工具中选择客户自有小程序 AppID，仓库不存放任何凭据）",
-  "appid": "",
+  "description": "会员学院报名确认页与结果页（appid 为团队接口测试号，客户自有 AppID 可在导入时替换）",
+  "appid": "wxe31bc806057b0c24",
   "compileType": "miniprogram",
   "libVersion": "3.5.5",
   "projectname": "academy-enroll",
@@ -10,6 +10,30 @@
     "es6": true,
     "enhance": true,
     "minified": false,
-    "postcss": true
-  }
+    "postcss": true,
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
 }

@@ -18,7 +18,7 @@
     "file": "docs/screens/shot-03-confirm-entitlement-checked.png",
     "viewport": "390x844",
     "cssPixels": "390x844",
-    "bytes": 169641
+    "bytes": 168163
   },
   {
     "state": "confirm-terms-sheet",
@@ -32,7 +32,7 @@
     "file": "docs/screens/shot-05-confirm-guest-visitor.png",
     "viewport": "390x844",
     "cssPixels": "390x844",
-    "bytes": 145687
+    "bytes": 147946
   },
   {
     "state": "result-registered",

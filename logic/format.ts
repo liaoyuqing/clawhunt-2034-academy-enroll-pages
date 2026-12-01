@@ -48,7 +48,7 @@ export function formatRegistrant(registrant: {
   }
   const last4 = (registrant.phone_last4 ?? '').trim();
   return {
-    label: '报名人',
+    label: '报名人（授权手机号）',
     text: last4 ? `手机号尾号 ${last4}` : '手机号待授权',
   };
 }
