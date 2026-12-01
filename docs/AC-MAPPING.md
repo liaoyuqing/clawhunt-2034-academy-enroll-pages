@@ -9,6 +9,27 @@
 | AC3 | 连续快速点击提交 3 次，mock 只收到 1 次请求 | `logic/submitGuard.ts` 的 `runGuardedSubmit` 单飞闸门；`logic/idempotency.ts` 的页面级幂等键 | `tests/rapidClick.test.mjs` 8 条用例；`docs/checks/unit-tests.log` 的 `PASS 连续快速点击提交 3 次，mock 只收到 1 次请求` 与 `SUMMARY total=45 pass=45 fail=0` | `npm test` |
 | AC4 | 结果页三种成功状态与一种失败状态各有截图 | `logic/resultView.ts` 的 `buildResultView` | `docs/screens/shot-06-result-registered.png`（报名成功）、`shot-07-result-waitlisted.png`（候补成功，位次 3）、`shot-08-result-pending-review.png`（已提交待审核）、`shot-09-result-failed-quota-full.png`（失败，名额已满）；`shot-10-result-failed-closed.png` 为第二条失败文案（报名已截止）的补充证据，证明文案确实按 `signup_state` 取；`docs/checks/ac-states.log` 中 AC4 的 16 条断言 | `npm run check:all` |
 
+## 全部 15 张截图与 AC 的归属
+
+| 截图 | 归属 AC |
+| --- | --- |
+| `shot-01-confirm-entitlement-unchecked.png` | AC1、AC2 |
+| `shot-02-confirm-free-unchecked.png` | AC1、AC2 |
+| `shot-03-confirm-entitlement-checked.png` | AC1、AC2 |
+| `shot-04-confirm-terms-sheet.png` | AC2 |
+| `shot-05-confirm-guest-visitor.png` | AC1（报名人展示规则） |
+| `shot-06-result-registered.png` | AC4 |
+| `shot-07-result-waitlisted.png` | AC4 |
+| `shot-08-result-pending-review.png` | AC4 |
+| `shot-09-result-failed-quota-full.png` | AC4 |
+| `shot-10-result-failed-closed.png` | AC4（补充） |
+| `shot-11-confirm-loading.png` | AC2（补充） |
+| `shot-12-confirm-submitting.png` | AC2、AC3（界面侧佐证） |
+| `shot-13-confirm-submitted.png` | AC2（补充） |
+| `shot-14-confirm-submit-failed.png` | AC2（补充） |
+| `shot-15-confirm-free-checked.png` | AC1（关键对照）、AC2 |
+
+每张图对应的状态、视口与实际像素尺寸见 `docs/screens/INDEX.md`。
 ## 状态断言的分组明细
 
 | 分组 | 断言条数 | 覆盖的状态页 |
