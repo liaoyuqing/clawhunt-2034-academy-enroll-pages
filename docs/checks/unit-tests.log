@@ -1,0 +1,54 @@
+# command: node --import ./tools/ts-hook.mjs --test --test-reporter=./tools/test-reporter.mjs tests/
+# cwd: <repo root>
+# exit: 0
+# elapsed_ms: 7006
+# ---- stdout ----
+PASS  权益课展示权益提示，免费课不展示  (748.62 ms)  [confirmPage.test.mjs]
+PASS  会员与非会员的报名人展示规则  (709.63 ms)  [confirmPage.test.mjs]
+PASS  免费取消小时数与审核提示都来自接口字段  (718.20 ms)  [confirmPage.test.mjs]
+PASS  未勾选须知时按钮 disabled，勾选后可点  (352.13 ms)  [confirmPage.test.mjs]
+PASS  未勾选时点击提交不会发起请求，只提示先同意须知  (430.11 ms)  [confirmPage.test.mjs]
+PASS  幂等键在 onLoad 生成一次，重复提交沿用同一个值  (954.95 ms)  [confirmPage.test.mjs]
+PASS  提交成功后跳转结果页并带上状态参数  (923.35 ms)  [confirmPage.test.mjs]
+PASS  请求在途时按钮进入 loading 且不可点  (958.48 ms)  [confirmPage.test.mjs]
+PASS  弹层默认关闭，打开后可关闭  (341.50 ms)  [confirmPage.test.mjs]
+PASS  权益课视图带权益提示与审核提示  (2.57 ms)  [confirmView.test.mjs]
+PASS  免费课视图不带权益提示与审核提示  (1.13 ms)  [confirmView.test.mjs]
+PASS  按钮文案随提交状态变化  (0.32 ms)  [confirmView.test.mjs]
+PASS  非会员视图只呈现手机号后 4 位  (0.14 ms)  [confirmView.test.mjs]
+PASS  时间格式化为固定时区的中文表述  (2.28 ms)  [format.test.mjs]
+PASS  免费取消文案完全由接口下发的小时数决定  (0.48 ms)  [format.test.mjs]
+PASS  权益提示使用固定句式并带上剩余门数  (0.15 ms)  [format.test.mjs]
+PASS  会员展示姓名与企业简称，缺企业时只显示姓名  (0.25 ms)  [format.test.mjs]
+PASS  非会员只展示授权手机号后 4 位，绝不回退到姓名  (0.18 ms)  [format.test.mjs]
+PASS  生成的幂等键符合 UUID v4 形状  (3.31 ms)  [idempotency.test.mjs]
+PASS  注入确定性随机源时，版本位与变体位固定  (0.34 ms)  [idempotency.test.mjs]
+PASS  两次生成的键不相同（随机源为默认 Math.random）  (3.15 ms)  [idempotency.test.mjs]
+PASS  isUuidV4 拒绝非 v4 与畸形串  (0.20 ms)  [idempotency.test.mjs]
+PASS  连续快速点击提交 3 次，mock 只收到 1 次请求  (1078.70 ms)  [rapidClick.test.mjs]
+PASS  3 次点击使用同一个 Idempotency-Key  (946.90 ms)  [rapidClick.test.mjs]
+PASS  点击 3 次后仍继续点击，仍只有 1 次请求  (1062.31 ms)  [rapidClick.test.mjs]
+PASS  即使绕过按钮直接并发调用 submit() 3 次，也只有 1 次请求  (954.07 ms)  [rapidClick.test.mjs]
+PASS  mock 客户端对同一幂等键重放首次结果，不产生第二次业务写入  (14.85 ms)  [rapidClick.test.mjs]
+PASS  未勾选须知时三次点击一次请求都不发  (525.52 ms)  [rapidClick.test.mjs]
+PASS  反向对照：摘掉闸门后同样点击 3 次会真的发出 3 次请求  (14.39 ms)  [rapidClick.test.mjs]
+PASS  反向对照：闸门打开但每次换新幂等键，也无法阻止服务端产生多条记录  (46.12 ms)  [rapidClick.test.mjs]
+PASS  三种成功态各有独立标题与语气  (117.80 ms)  [resultPage.test.mjs]
+PASS  候补成功展示位次，位次缺失时降级为待确认  (45.43 ms)  [resultPage.test.mjs]
+PASS  失败态按 signup_state 给出文案并展示返回详情按钮  (122.88 ms)  [resultPage.test.mjs]
+PASS  未知 signup_state 兜底为网络异常文案，不抛错  (31.15 ms)  [resultPage.test.mjs]
+PASS  非法 registration_state 兜底为报名成功，避免空白页  (31.85 ms)  [resultPage.test.mjs]
+PASS  失败态返回详情按钮触发导航  (32.43 ms)  [resultPage.test.mjs]
+PASS  订阅课前提醒按钮切换为已开启  (14.94 ms)  [resultPage.test.mjs]
+PASS  未勾选须知时按钮不可点  (1.51 ms)  [submitGuard.test.mjs]
+PASS  未勾选时不会产生任何请求  (0.37 ms)  [submitGuard.test.mjs]
+PASS  请求在途时按钮不可点，且第二次调用被闸门拦下  (0.43 ms)  [submitGuard.test.mjs]
+PASS  提交成功后不再允许重复提交  (0.27 ms)  [submitGuard.test.mjs]
+PASS  sender 抛错时 submitting 会复位，允许用户重试  (0.89 ms)  [submitGuard.test.mjs]
+NOTE  cancelled 0
+NOTE  skipped 0
+
+SUMMARY total=42 pass=42 fail=0 elapsed_ms=5649
+
+# ---- stderr ----
+

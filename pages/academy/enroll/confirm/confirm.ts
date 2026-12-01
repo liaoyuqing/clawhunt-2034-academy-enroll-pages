@@ -1,0 +1,132 @@
+// 报名确认页：加载课期与报名人 → 勾选《学员须知》→ 提交（带 Idempotency-Key，单飞提交）。
+import { buildConfirmView, type ConfirmViewModel } from '../../../../logic/confirmView';
+import { createIdempotencyKey } from '../../../../logic/idempotency';
+import { createGuardState, runGuardedSubmit } from '../../../../logic/submitGuard';
+import type { CourseSession, Registrant } from '../../../../logic/types';
+import { createMockEnrollClient, fetchRegistrant, fetchSessionDetail } from '../../../../mock/enrollClient';
+
+interface ConfirmPageData extends ConfirmViewModel {
+  loading: boolean;
+  termsVisible: boolean;
+}
+
+interface ConfirmQuery {
+  courseId?: string;
+  viewer?: string;
+}
+
+Page({
+  data: {
+    loading: true,
+    termsVisible: false,
+    courseName: '',
+    sessionLabel: '',
+    timeText: '',
+    venueName: '',
+    registrantLabel: '报名人',
+    registrantText: '',
+    feeMode: 'free',
+    entitlementTip: null,
+    showEntitlementTip: false,
+    cancelPolicyText: '',
+    reviewTip: null,
+    showReviewTip: false,
+    termsText: '',
+    termsAccepted: false,
+    submitDisabled: true,
+    submitButtonText: '确认报名',
+    submitLoading: false,
+  } as ConfirmPageData,
+
+  // 非渲染状态：接口数据、提交闸门、幂等键与 mock 客户端。
+  session: null as CourseSession | null,
+  registrant: null as Registrant | null,
+  guard: createGuardState(false),
+  idempotencyKey: '',
+  enrollClient: createMockEnrollClient({ scenario: 'registered' }),
+
+  onLoad(query: ConfirmQuery) {
+    // 幂等键在页面进入时生成一次，整个提交流程复用同一个值。
+    this.idempotencyKey = createIdempotencyKey();
+    this.guard = createGuardState(false);
+    const viewer = query.viewer === 'visitor' ? 'visitor' : 'member';
+    const courseId = query.courseId ?? 'crs-2f7a41';
+    this.enrollClient = createMockEnrollClient({ scenario: 'registered' });
+    void this.loadDetail(courseId, viewer);
+  },
+
+  async loadDetail(courseId: string, viewer: 'member' | 'visitor') {
+    this.setData({ loading: true });
+    const [session, registrant] = await Promise.all([
+      fetchSessionDetail({ courseId, viewer }),
+      fetchRegistrant(viewer),
+    ]);
+    this.session = session;
+    this.registrant = registrant;
+    this.refreshView({ loading: false });
+  },
+
+  /** 视图的唯一出口：任何状态变化都重新归约一次，避免分散的 setData 漏字段。 */
+  refreshView(extra: Partial<ConfirmPageData> = {}) {
+    if (!this.session || !this.registrant) return;
+    const view = buildConfirmView({
+      session: this.session,
+      registrant: this.registrant,
+      guard: this.guard,
+    });
+    this.setData({ ...view, ...extra });
+  },
+
+  onToggleTerms() {
+    this.guard.termsAccepted = !this.guard.termsAccepted;
+    this.refreshView();
+  },
+
+  onOpenTerms() {
+    this.setData({ termsVisible: true });
+  },
+
+  onCloseTerms() {
+    this.setData({ termsVisible: false });
+  },
+
+  onTapSubmit() {
+    // disabled 的按钮小程序不会派发 tap；这里再挡一次，覆盖快速连点与脚本调用。
+    if (this.data.submitDisabled) {
+      if (!this.guard.termsAccepted) {
+        wx.showToast({ title: '请先阅读并同意《学员须知》', icon: 'none' });
+      }
+      return;
+    }
+    void this.submit();
+  },
+
+  async submit() {
+    const session = this.session;
+    if (!session) return;
+    const outcome = await runGuardedSubmit(this.guard, this.idempotencyKey, (key) => {
+      // 闸门已把 submitting 置为 true，这里同步刷新，按钮立刻进入 loading 并置灰。
+      this.refreshView();
+      return this.enrollClient.submitEnrollment({
+        idempotencyKey: key,
+        payload: {
+          course_id: session.course_id,
+          session_label: session.session_label,
+          fee_mode: session.fee_mode,
+          terms_version: session.terms_version,
+          terms_accepted: true,
+        },
+      });
+    });
+    this.refreshView();
+    if (!outcome.dispatched || !outcome.result) return outcome;
+    const response = outcome.result;
+    wx.navigateTo({
+      url:
+        `/pages/academy/enroll/result/result?state=${response.registration_state}` +
+        `&signup=${response.signup_state}` +
+        `&pos=${response.waitlist_position ?? ''}`,
+    });
+    return outcome;
+  },
+});

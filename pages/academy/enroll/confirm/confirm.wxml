@@ -1,0 +1,88 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading__dot"></view>
+    <text class="loading__text">正在加载课期信息</text>
+  </view>
+
+  <block wx:else>
+    <view class="hero">
+      <text class="hero__eyebrow">课程报名</text>
+      <text class="hero__title">{{courseName}}</text>
+      <view class="hero__meta">
+        <text class="hero__tag">{{sessionLabel}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="row">
+        <text class="row__label">课程名称</text>
+        <text class="row__value">{{courseName}}</text>
+      </view>
+      <view class="row">
+        <text class="row__label">期次</text>
+        <text class="row__value">{{sessionLabel}}</text>
+      </view>
+      <view class="row">
+        <text class="row__label">时间</text>
+        <text class="row__value">{{timeText}}</text>
+      </view>
+      <view class="row">
+        <text class="row__label">场地</text>
+        <text class="row__value">{{venueName}}</text>
+      </view>
+      <view class="row row--last">
+        <text class="row__label">{{registrantLabel}}</text>
+        <text class="row__value">{{registrantText}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{showEntitlementTip}}" class="entitlement">
+      <view class="entitlement__badge">会籍权益</view>
+      <text class="entitlement__text">{{entitlementTip}}</text>
+    </view>
+
+    <view wx:if="{{showReviewTip}}" class="notice notice--review">
+      <text class="notice__icon">审</text>
+      <text class="notice__text">{{reviewTip}}</text>
+    </view>
+
+    <view class="notice notice--cancel">
+      <text class="notice__icon">退</text>
+      <text class="notice__text">{{cancelPolicyText}}，逾期取消按课期规则处理。</text>
+    </view>
+
+    <view class="spacer"></view>
+
+    <view class="footer">
+      <view class="agree">
+        <view
+          class="agree__box {{termsAccepted ? 'agree__box--on' : ''}}"
+          bindtap="onToggleTerms"
+        >
+          <text wx:if="{{termsAccepted}}" class="agree__tick">✓</text>
+        </view>
+        <text class="agree__text" bindtap="onToggleTerms">我已阅读并同意</text>
+        <text class="agree__link" bindtap="onOpenTerms">《学员须知》</text>
+      </view>
+      <button
+        class="submit {{submitDisabled ? 'submit--disabled' : ''}}"
+        loading="{{submitLoading}}"
+        disabled="{{submitDisabled}}"
+        bindtap="onTapSubmit"
+      >{{submitButtonText}}</button>
+    </view>
+  </block>
+
+  <view wx:if="{{termsVisible}}" class="mask" bindtap="onCloseTerms"></view>
+  <view wx:if="{{termsVisible}}" class="sheet">
+    <view class="sheet__head">
+      <text class="sheet__title">学员须知</text>
+    </view>
+    <scroll-view class="sheet__body" scroll-y="true">
+      <text class="sheet__text">{{termsText}}</text>
+    </scroll-view>
+    <view class="sheet__foot">
+      <button class="sheet__button" bindtap="onCloseTerms">我已阅读</button>
+    </view>
+  </view>
+</view>

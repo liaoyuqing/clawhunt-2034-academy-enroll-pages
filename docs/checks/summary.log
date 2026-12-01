@@ -1,0 +1,10 @@
+# 检查汇总（由 tools/run-checks.mjs 真实执行后生成）
+# 字段：步骤 | 命令 | 退出码 | 日志文件
+typecheck | node node_modules/typescript/bin/tsc --noEmit | 0 | docs/checks/typecheck.log
+unit-tests | node --import ./tools/ts-hook.mjs --test --test-reporter=./tools/test-reporter.mjs tests/ | 0 | docs/checks/unit-tests.log
+state-render | node --import ./tools/ts-hook.mjs tools/build-state-html.mjs | 0 | docs/checks/state-render.log
+screenshots | python tools/render-states.py | 0 | docs/checks/screenshots.log
+layout | python tools/layout-check.py | 0 | docs/checks/layout.log
+
+# 步骤总数: 5
+# 失败步骤: 0

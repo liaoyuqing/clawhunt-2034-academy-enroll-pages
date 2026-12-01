@@ -1,0 +1,15 @@
+{
+  "description": "会员学院报名确认页与结果页（导入时在开发者工具中选择客户自有小程序 AppID，仓库不存放任何凭据）",
+  "appid": "",
+  "compileType": "miniprogram",
+  "libVersion": "3.5.5",
+  "projectname": "academy-enroll",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "minified": false,
+    "postcss": true
+  }
+}

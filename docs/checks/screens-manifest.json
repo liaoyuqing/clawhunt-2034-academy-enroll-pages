@@ -1,0 +1,72 @@
+[
+  {
+    "state": "confirm-entitlement-unchecked",
+    "file": "docs/screens/shot-01-confirm-entitlement-unchecked.png",
+    "viewport": "390x844",
+    "cssPixels": "390x844",
+    "bytes": 167401
+  },
+  {
+    "state": "confirm-free-unchecked",
+    "file": "docs/screens/shot-02-confirm-free-unchecked.png",
+    "viewport": "390x844",
+    "cssPixels": "390x844",
+    "bytes": 144847
+  },
+  {
+    "state": "confirm-entitlement-checked",
+    "file": "docs/screens/shot-03-confirm-entitlement-checked.png",
+    "viewport": "390x844",
+    "cssPixels": "390x844",
+    "bytes": 169641
+  },
+  {
+    "state": "confirm-terms-sheet",
+    "file": "docs/screens/shot-04-confirm-terms-sheet.png",
+    "viewport": "390x844",
+    "cssPixels": "390x844",
+    "bytes": 232868
+  },
+  {
+    "state": "confirm-guest-visitor",
+    "file": "docs/screens/shot-05-confirm-guest-visitor.png",
+    "viewport": "390x844",
+    "cssPixels": "390x844",
+    "bytes": 145687
+  },
+  {
+    "state": "result-registered",
+    "file": "docs/screens/shot-06-result-registered.png",
+    "viewport": "390x720",
+    "cssPixels": "390x720",
+    "bytes": 48367
+  },
+  {
+    "state": "result-waitlisted",
+    "file": "docs/screens/shot-07-result-waitlisted.png",
+    "viewport": "390x720",
+    "cssPixels": "390x720",
+    "bytes": 43893
+  },
+  {
+    "state": "result-pending-review",
+    "file": "docs/screens/shot-08-result-pending-review.png",
+    "viewport": "390x720",
+    "cssPixels": "390x720",
+    "bytes": 39136
+  },
+  {
+    "state": "result-failed",
+    "file": "docs/screens/shot-09-result-failed-quota-full.png",
+    "viewport": "390x760",
+    "cssPixels": "390x760",
+    "bytes": 47250
+  },
+  {
+    "state": "result-failed-closed",
+    "file": "docs/screens/shot-10-result-failed-closed.png",
+    "viewport": "390x760",
+    "cssPixels": "390x760",
+    "bytes": 50321
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "name": "clawhunt-2034-academy-enroll",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会员空间平台 · 小程序课程报名确认页与报名结果页（S6-ACAD-040）",
+  "type": "module",
+  "scripts": {
+    "test": "node --import ./tools/ts-hook.mjs --test --test-reporter=./tools/test-reporter.mjs tests/",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "states": "node --import ./tools/ts-hook.mjs tools/build-state-html.mjs",
+    "shots": "python tools/render-states.py",
+    "layout": "python tools/layout-check.py",
+    "check:all": "node tools/run-checks.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

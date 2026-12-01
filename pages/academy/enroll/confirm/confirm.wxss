@@ -1,0 +1,305 @@
+/* 确认页样式：以 375 宽设计稿为准，使用 rpx 保持多机型等比。 */
+page {
+  background: #f5f6f8;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 220rpx;
+  box-sizing: border-box;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 200rpx 0;
+}
+
+.loading__dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #1f6feb;
+}
+
+.loading__text {
+  font-size: 26rpx;
+  color: #6b7785;
+}
+
+.hero {
+  padding: 40rpx 40rpx 32rpx;
+  background: linear-gradient(135deg, #0f2a43 0%, #1f4a6d 100%);
+  color: #ffffff;
+}
+
+.hero__eyebrow {
+  display: block;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+  opacity: 0.72;
+}
+
+.hero__title {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 44rpx;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.hero__meta {
+  margin-top: 24rpx;
+}
+
+.hero__tag {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.card {
+  margin: -24rpx 24rpx 0;
+  padding: 8rpx 28rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(15, 42, 67, 0.08);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #eef1f4;
+}
+
+.row--last {
+  border-bottom: none;
+}
+
+.row__label {
+  flex: none;
+  width: 140rpx;
+  font-size: 26rpx;
+  color: #76828f;
+}
+
+.row__value {
+  flex: 1;
+  text-align: right;
+  font-size: 28rpx;
+  color: #1b2733;
+  line-height: 1.5;
+}
+
+.entitlement {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin: 24rpx 24rpx 0;
+  padding: 24rpx 28rpx;
+  border-radius: 20rpx;
+  background: #eef4ff;
+  border: 1rpx solid #cfe0ff;
+}
+
+.entitlement__badge {
+  flex: none;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  background: #1f6feb;
+  color: #ffffff;
+  font-size: 22rpx;
+}
+
+.entitlement__text {
+  font-size: 27rpx;
+  color: #14539a;
+  line-height: 1.5;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  margin: 20rpx 24rpx 0;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+}
+
+.notice--review {
+  background: #fff8e8;
+  border: 1rpx solid #ffe3a3;
+}
+
+.notice--cancel {
+  background: #ffffff;
+  border: 1rpx solid #e8ecf1;
+}
+
+.notice__icon {
+  flex: none;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  font-size: 20rpx;
+  line-height: 34rpx;
+  text-align: center;
+  color: #ffffff;
+  background: #d99a1a;
+}
+
+.notice--cancel .notice__icon {
+  background: #4b7cb8;
+}
+
+.notice__text {
+  flex: 1;
+  font-size: 25rpx;
+  color: #4a5563;
+  line-height: 1.55;
+}
+
+.spacer {
+  height: 40rpx;
+}
+
+.footer {
+  padding: 24rpx 24rpx 32rpx;
+  background: #ffffff;
+  border-top: 1rpx solid #eef1f4;
+}
+
+.agree {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 8rpx 4rpx 24rpx;
+}
+
+.agree__box {
+  flex: none;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #b9c2cc;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.agree__box--on {
+  border-color: #1f6feb;
+  background: #1f6feb;
+}
+
+.agree__tick {
+  display: block;
+  font-size: 22rpx;
+  line-height: 30rpx;
+  text-align: center;
+  color: #ffffff;
+}
+
+.agree__text {
+  font-size: 25rpx;
+  color: #5a6672;
+}
+
+.agree__link {
+  font-size: 25rpx;
+  color: #1f6feb;
+}
+
+.submit {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #ffffff;
+  background: #1f6feb;
+  border-radius: 44rpx;
+  border: none;
+}
+
+.submit--disabled {
+  background: #d7dde5;
+  color: #ffffff;
+}
+
+.submit::after {
+  border: none;
+}
+
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 26, 38, 0.45);
+  z-index: 10;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 11;
+  background: #ffffff;
+  border-radius: 28rpx 28rpx 0 0;
+  padding: 32rpx 32rpx 24rpx;
+  max-height: 76vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet__head {
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eef1f4;
+}
+
+.sheet__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1b2733;
+}
+
+.sheet__body {
+  flex: 1;
+  max-height: 48vh;
+  padding: 20rpx 0;
+}
+
+.sheet__text {
+  font-size: 26rpx;
+  color: #4a5563;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.sheet__foot {
+  padding-top: 16rpx;
+}
+
+.sheet__button {
+  width: 100%;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 29rpx;
+  color: #1f6feb;
+  background: #eef4ff;
+  border-radius: 42rpx;
+  border: none;
+}
+
+.sheet__button::after {
+  border: none;
+}

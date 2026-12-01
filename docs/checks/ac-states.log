@@ -1,0 +1,51 @@
+# 界面状态断言日志
+# 由 tools/build-state-html.mjs 真实执行后生成；每条断言对应 docs/screens/ 下的真实截图。
+# 字段：AC | 状态项 | 期望值 | 实测值 | 结论
+AC1 | 权益课 fee_mode | entitlement | entitlement | PASS
+AC1 | 权益课 showEntitlementTip | true | true | PASS
+AC1 | 权益课权益提示文案 | 本次报名将使用 1 门会籍权益，剩余 5 门 | 本次报名将使用 1 门会籍权益，剩余 5 门 | PASS
+AC1 | 权益课截图含权益提示 | true | true | PASS
+AC1 | 免费课 fee_mode | free | free | PASS
+AC1 | 免费课 showEntitlementTip | false | false | PASS
+AC1 | 免费课权益提示为空 | null | null | PASS
+AC1 | 免费课截图不含权益提示 | false | false | PASS
+AC1 | 权益课取消时长取接口 24 | 开课前 24 小时前可免费取消 | 开课前 24 小时前可免费取消 | PASS
+AC1 | 免费课取消时长取接口 48 | 开课前 48 小时前可免费取消 | 开课前 48 小时前可免费取消 | PASS
+AC1 | 会员报名人=姓名+企业简称 | 林知远 · 衡石科技 | 林知远 · 衡石科技 | PASS
+AC1 | 权益课展示审核提示 | 提交后需运营审核 | 提交后需运营审核 | PASS
+AC1 | 免费课无审核提示 | null | null | PASS
+AC1 | 非会员报名人=手机号后4位 | 手机号尾号 6937 | 手机号尾号 6937 | PASS
+AC1 | 非会员截图不含会员姓名 | false | false | PASS
+AC2 | 未勾选 submitDisabled | true | true | PASS
+AC2 | 未勾选按钮带置灰类 submit--disabled | true | true | PASS
+AC2 | 未勾选按钮带 disabled 属性 | true | true | PASS
+AC2 | 未勾选 termsAccepted | false | false | PASS
+AC2 | 已勾选 submitDisabled | false | false | PASS
+AC2 | 已勾选按钮无置灰类 | false | false | PASS
+AC2 | 已勾选按钮无 disabled 属性 | false | false | PASS
+AC2 | 已勾选 termsAccepted | true | true | PASS
+AC2 | 弹层默认关闭 | false | false | PASS
+AC2 | 弹层打开后 termsVisible | true | true | PASS
+AC2 | 弹层渲染出须知正文 | true | true | PASS
+AC2 | 未开弹层时不渲染须知正文 | false | false | PASS
+AC4 | 报名成功标题 | 报名成功 | 报名成功 | PASS
+AC4 | 报名成功引导订阅课前提醒 | true | true | PASS
+AC4 | 报名成功截图含订阅按钮 | true | true | PASS
+AC4 | 候补成功标题 | 候补成功 | 候补成功 | PASS
+AC4 | 候补成功位次文案 | 候补位次 第 3 位 | 候补位次 第 3 位 | PASS
+AC4 | 候补成功截图含位次 | true | true | PASS
+AC4 | 待审核标题 | 已提交待审核 | 已提交待审核 | PASS
+AC4 | 待审核截图含标题 | true | true | PASS
+AC4 | 待审核不展示订阅 | false | false | PASS
+AC4 | 失败标题 | 报名未完成 | 报名未完成 | PASS
+AC4 | 失败文案取 signup_state | 名额已满且候补队列已达上限 | 名额已满且候补队列已达上限 | PASS
+AC4 | 失败态返回详情按钮 | 返回课程详情 | 返回课程详情 | PASS
+AC4 | 失败截图含返回按钮 | true | true | PASS
+AC4 | 失败态不展示订阅 | false | false | PASS
+AC4 | 报名截止文案取 signup_state | 该课期报名已截止，可查看后续期次 | 该课期报名已截止，可查看后续期次 | PASS
+AC4 | 两种失败态文案不同 | true | true | PASS
+
+# 断言总数: 43
+# 通过: 43
+# 失败: 0
+# 渲染状态页: confirm-entitlement-unchecked, confirm-free-unchecked, confirm-guest-visitor, confirm-entitlement-checked, confirm-terms-sheet, result-registered, result-waitlisted, result-pending-review, result-failed, result-failed-closed

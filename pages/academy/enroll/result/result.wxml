@@ -1,0 +1,32 @@
+<view class="page page--{{tone}}">
+  <view class="result">
+    <view class="result__icon result__icon--{{tone}}">
+      <text class="result__glyph">{{tone === 'success' ? '✓' : (tone === 'waitlist' ? '序' : (tone === 'pending' ? '审' : '!'))}}</text>
+    </view>
+    <text class="result__title">{{title}}</text>
+    <text class="result__desc">{{description}}</text>
+
+    <view wx:if="{{waitlistText}}" class="badge badge--waitlist">
+      <text class="badge__text">{{waitlistText}}</text>
+    </view>
+
+    <view wx:if="{{failureText}}" class="failure">
+      <text class="failure__label">失败原因</text>
+      <text class="failure__text">{{failureText}}</text>
+    </view>
+
+    <view wx:if="{{showReminderSubscribe}}" class="reminder">
+      <view class="reminder__head">
+        <text class="reminder__title">课前提醒</text>
+        <text class="reminder__hint">开课前 1 天与 1 小时各提醒一次</text>
+      </view>
+      <button
+        class="reminder__button {{reminderSubscribed ? 'reminder__button--on' : ''}}"
+        disabled="{{reminderSubscribed}}"
+        bindtap="onSubscribeReminder"
+      >{{reminderSubscribed ? '已开启课前提醒' : '订阅课前提醒'}}</button>
+    </view>
+
+    <button wx:if="{{backToDetailText}}" class="back" bindtap="onBackToDetail">{{backToDetailText}}</button>
+  </view>
+</view>
