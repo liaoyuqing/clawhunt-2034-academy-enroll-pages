@@ -3,6 +3,8 @@ project.private.config.json
 project.config.json.bak
 
 node_modules/
+# 组件库构建产物：导入开发者工具后点「工具 → 构建 npm」再生成
+miniprogram_npm/
 tools/build/
 __pycache__/
 *.pyc

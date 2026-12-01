@@ -1,71 +1,66 @@
-# 界面状态断言日志
-# 由 tools/build-state-html.mjs 真实执行后生成；每条断言对应 docs/screens/ 下的真实截图。
-# 字段：AC | 状态项 | 期望值 | 实测值 | 结论
-AC1 | 权益课 fee_mode | entitlement | entitlement | PASS
-AC1 | 权益课 showEntitlementTip | true | true | PASS
-AC1 | 权益课权益提示文案 | 本次报名将使用 1 门会籍权益，剩余 5 门 | 本次报名将使用 1 门会籍权益，剩余 5 门 | PASS
-AC1 | 权益课截图含权益提示 | true | true | PASS
-AC1 | 免费课 fee_mode | free | free | PASS
-AC1 | 免费课 showEntitlementTip | false | false | PASS
-AC1 | 免费课权益提示为空 | null | null | PASS
-AC1 | 免费课截图不含权益提示 | false | false | PASS
-AC1 | 权益课取消时长取接口 24 | 开课前 24 小时前可免费取消 | 开课前 24 小时前可免费取消 | PASS
-AC1 | 免费课取消时长取接口 48 | 开课前 48 小时前可免费取消 | 开课前 48 小时前可免费取消 | PASS
-AC1 | 会员报名人=姓名+企业简称 | 林知远 · 衡石科技 | 林知远 · 衡石科技 | PASS
-AC1 | 权益课展示审核提示 | 提交后需运营审核 | 提交后需运营审核 | PASS
-AC1 | 免费课无审核提示 | null | null | PASS
-AC1 | 非会员报名人=手机号后4位 | 手机号尾号 6937 | 手机号尾号 6937 | PASS
-AC1 | 非会员截图不含会员姓名 | false | false | PASS
-AC2 | 未勾选 submitDisabled | true | true | PASS
-AC2 | 未勾选按钮带置灰类 submit--disabled | true | true | PASS
-AC2 | 未勾选按钮带 disabled 属性 | true | true | PASS
-AC2 | 未勾选 termsAccepted | false | false | PASS
-AC2 | 已勾选 submitDisabled | false | false | PASS
-AC2 | 已勾选按钮无置灰类 | false | false | PASS
-AC2 | 已勾选按钮无 disabled 属性 | false | false | PASS
-AC2 | 已勾选 termsAccepted | true | true | PASS
-AC2 | 弹层默认关闭 | false | false | PASS
-AC2 | 弹层打开后 termsVisible | true | true | PASS
-AC2 | 弹层渲染出须知正文 | true | true | PASS
-AC2 | 未开弹层时不渲染须知正文 | false | false | PASS
-AC2 | 加载态展示加载提示 | true | true | PASS
-AC2 | 加载态不渲染课程卡片 | false | false | PASS
-AC2 | 提交中文案 | 提交中 | 提交中 | PASS
-AC2 | 提交中按钮 loading | true | true | PASS
-AC2 | 提交中按钮不可点 | true | true | PASS
-AC2 | 提交中截图含提交中文案 | true | true | PASS
-AC2 | 提交成功文案 | 已提交 | 已提交 | PASS
-AC2 | 提交成功后仍不可点 | true | true | PASS
-AC2 | 提交成功截图含已提交文案 | true | true | PASS
-AC2 | 提交失败展示失败提示 | true | true | PASS
-AC2 | 提交失败文案含原因 | true | true | PASS
-AC2 | 提交失败按钮变重新提交 | 重新提交 | 重新提交 | PASS
-AC2 | 提交失败按钮恢复可点 | false | false | PASS
-AC2 | 提交失败截图含失败提示 | true | true | PASS
-AC2 | 提交失败不出现提交中文案 | false | false | PASS
-AC1 | 免费课已勾选仍无权益提示 | false | false | PASS
-AC1 | 免费课已勾选按钮可点 | false | false | PASS
-AC2 | 已勾选且弹层展开时勾选态保留 | true | true | PASS
-AC2 | 已勾选且弹层展开时渲染须知正文 | true | true | PASS
-AC2 | 已勾选且弹层展开时按钮可点 | false | false | PASS
-AC4 | 报名成功标题 | 报名成功 | 报名成功 | PASS
-AC4 | 报名成功引导订阅课前提醒 | true | true | PASS
-AC4 | 报名成功截图含订阅按钮 | true | true | PASS
-AC4 | 候补成功标题 | 候补成功 | 候补成功 | PASS
-AC4 | 候补成功位次文案 | 候补位次 第 3 位 | 候补位次 第 3 位 | PASS
-AC4 | 候补成功截图含位次 | true | true | PASS
-AC4 | 待审核标题 | 已提交待审核 | 已提交待审核 | PASS
-AC4 | 待审核截图含标题 | true | true | PASS
-AC4 | 待审核不展示订阅 | false | false | PASS
-AC4 | 失败标题 | 报名未完成 | 报名未完成 | PASS
-AC4 | 失败文案取 signup_state | 名额已满且候补队列已达上限 | 名额已满且候补队列已达上限 | PASS
-AC4 | 失败态返回详情按钮 | 返回课程详情 | 返回课程详情 | PASS
-AC4 | 失败截图含返回按钮 | true | true | PASS
-AC4 | 失败态不展示订阅 | false | false | PASS
-AC4 | 报名截止文案取 signup_state | 该课期报名已截止，可查看后续期次 | 该课期报名已截止，可查看后续期次 | PASS
-AC4 | 两种失败态文案不同 | true | true | PASS
+# 按 AC 分组的断言明细（同一次模拟器取证运行导出）
+# 结果列：PASS 表示实际值与期望值一致
 
-# 断言总数: 63
-# 通过: 63
-# 失败: 0
-# 渲染状态页: confirm-entitlement-unchecked, confirm-free-unchecked, confirm-guest-visitor, confirm-entitlement-checked, confirm-terms-sheet, confirm-loading, confirm-submitting, confirm-submitted, confirm-submit-failed, confirm-free-checked, result-registered, result-waitlisted, result-pending-review, result-failed, result-failed-closed
+[AC1] 15 条
+PASS	权益课出现权益提示	expected=true	actual=true
+PASS	权益提示文案	expected=本次报名将使用 1 门会籍权益，剩余 5 门	actual=本次报名将使用 1 门会籍权益，剩余 5 门
+PASS	审核课期出现审核提示	expected=true	actual=true
+PASS	审核提示文案	expected=提交后需运营审核	actual=提交后需运营审核
+PASS	会员报名人展示姓名与企业简称	expected=林知远 · 衡石科技	actual=林知远 · 衡石科技
+PASS	免费取消小时数取自接口	expected=开课前 24 小时前可免费取消	actual=开课前 24 小时前可免费取消
+PASS	免费课不出现权益提示	expected=false	actual=false
+PASS	免费课权益提示文案为空	expected=null	actual=null
+PASS	免费课不出现审核提示	expected=false	actual=false
+PASS	免费课取消小时数取自接口	expected=开课前 48 小时前可免费取消	actual=开课前 48 小时前可免费取消
+PASS	免费课计价方式	expected=free	actual=free
+PASS	免费课勾选后仍无权益提示	expected=false	actual=false
+PASS	权益课勾选后权益提示仍在	expected=true	actual=true
+PASS	非会员只显示手机号尾号	expected=手机号尾号 6937	actual=手机号尾号 6937
+PASS	非会员报名人标签带授权说明	expected=报名人（授权手机号）	actual=报名人（授权手机号）
+
+[AC2] 19 条
+PASS	未勾选时提交按钮不可点	expected=true	actual=true
+PASS	未勾选时按钮文案	expected=确认报名	actual=确认报名
+PASS	免费课未勾选时按钮不可点	expected=true	actual=true
+PASS	免费课勾选后按钮可点	expected=false	actual=false
+PASS	免费课勾选态为真	expected=true	actual=true
+PASS	点《学员须知》打开弹层	expected=true	actual=true
+PASS	弹层正文非空	expected=true	actual=true
+PASS	点我已阅读关闭弹层	expected=false	actual=false
+PASS	权益课勾选后按钮可点	expected=false	actual=false
+PASS	提交中按钮文案	expected=提交中	actual=提交中
+PASS	提交中按钮 loading	expected=true	actual=true
+PASS	提交中按钮不可点	expected=true	actual=true
+PASS	截图期间请求仍在途	expected=提交中	actual=提交中
+PASS	提交成功后自动进入结果页	expected=pages/academy/enroll/result/result	actual=pages/academy/enroll/result/result
+PASS	跳转后结果页按返回状态渲染	expected=报名成功	actual=报名成功
+PASS	提交失败出现失败提示	expected=true	actual=true
+PASS	失败提示文案	expected=提交未成功：网络连接已中断，请稍后重试	actual=提交未成功：网络连接已中断，请稍后重试
+PASS	失败后按钮恢复可点	expected=false	actual=false
+PASS	失败后按钮文案变重新提交	expected=重新提交	actual=重新提交
+
+[AC3] 6 条
+PASS	连点 3 次后 mock 只收到 1 次请求	expected=1	actual=1
+PASS	连点过程中按钮进入提交中	expected=提交中	actual=提交中
+PASS	连点过程中按钮不可点	expected=true	actual=true
+PASS	连点 1 秒后 mock 仍只收到 1 次请求	expected=1	actual=1
+PASS	整个在途窗口内 mock 始终只收到 1 次请求	expected=1	actual=1
+PASS	整段流程只用一个幂等键	expected=86dcbbb3-1c76-4113-a042-3322a89e54c8	actual=86dcbbb3-1c76-4113-a042-3322a89e54c8
+
+[AC4] 14 条
+PASS	报名成功标题	expected=报名成功	actual=报名成功
+PASS	报名成功引导订阅课前提醒	expected=true	actual=true
+PASS	报名成功语气	expected=success	actual=success
+PASS	点订阅后状态切换	expected=true	actual=true
+PASS	已开启时按钮文案	expected=已开启课前提醒	actual=已开启课前提醒
+PASS	候补成功标题	expected=候补成功	actual=候补成功
+PASS	候补位次文案	expected=候补位次 第 3 位	actual=候补位次 第 3 位
+PASS	候补成功语气	expected=waitlist	actual=waitlist
+PASS	待审核标题	expected=已提交待审核	actual=已提交待审核
+PASS	待审核语气	expected=pending	actual=pending
+PASS	失败态标题	expected=报名未完成	actual=报名未完成
+PASS	失败原因取自 signup_state	expected=名额已满且候补队列已达上限	actual=名额已满且候补队列已达上限
+PASS	失败态提供返回详情按钮	expected=返回课程详情	actual=返回课程详情
+PASS	第二条失败文案随 signup_state 变化	expected=该课期报名已截止，可查看后续期次	actual=该课期报名已截止，可查看后续期次
+
+SUMMARY assertions=54 passed=54 failed=0

@@ -9,12 +9,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CHECKS = join(ROOT, 'docs', 'checks');
 mkdirSync(CHECKS, { recursive: true });
 
+// 微信开发者工具里的模拟器取证需要工具在跑，不能放进无人值守的批处理；
+// 这一步用 npm run evidence 单独执行，产物落在 docs/screens 与 docs/checks。
 const STEPS = [
   { name: 'typecheck', log: 'typecheck.log', command: process.execPath, args: ['node_modules/typescript/bin/tsc', '--noEmit'] },
   { name: 'unit-tests', log: 'unit-tests.log', command: process.execPath, args: ['--import', './tools/ts-hook.mjs', '--test', '--test-reporter=./tools/test-reporter.mjs', 'tests/'] },
-  { name: 'state-render', log: 'state-render.log', command: process.execPath, args: ['--import', './tools/ts-hook.mjs', 'tools/build-state-html.mjs'] },
-  { name: 'screenshots', log: 'screenshots.log', command: 'python', args: ['tools/render-states.py'] },
-  { name: 'layout', log: 'layout.log', command: 'python', args: ['tools/layout-check.py'] },
 ];
 
 const summary = [

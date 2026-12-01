@@ -14,26 +14,13 @@
     </view>
 
     <view class="card">
-      <view class="row">
-        <text class="row__label">课程名称</text>
-        <text class="row__value">{{courseName}}</text>
-      </view>
-      <view class="row">
-        <text class="row__label">期次</text>
-        <text class="row__value">{{sessionLabel}}</text>
-      </view>
-      <view class="row">
-        <text class="row__label">时间</text>
-        <text class="row__value">{{timeText}}</text>
-      </view>
-      <view class="row">
-        <text class="row__label">场地</text>
-        <text class="row__value">{{venueName}}</text>
-      </view>
-      <view class="row row--last">
-        <text class="row__label">{{registrantLabel}}</text>
-        <text class="row__value">{{registrantText}}</text>
-      </view>
+      <t-cell-group>
+        <t-cell title="课程名称" note="{{courseName}}" />
+        <t-cell title="期次" note="{{sessionLabel}}" />
+        <t-cell title="时间" note="{{timeText}}" />
+        <t-cell title="场地" note="{{venueName}}" />
+        <t-cell title="{{registrantLabel}}" note="{{registrantText}}" />
+      </t-cell-group>
     </view>
 
     <view wx:if="{{showEntitlementTip}}" class="entitlement">
@@ -60,34 +47,46 @@
 
     <view class="footer">
       <view class="agree">
-        <view
-          class="agree__box {{termsAccepted ? 'agree__box--on' : ''}}"
-          bindtap="onToggleTerms"
-        >
-          <text wx:if="{{termsAccepted}}" class="agree__tick">✓</text>
-        </view>
+        <t-checkbox-group value="{{termsValue}}" bind:change="onTermsGroupChange">
+          <t-checkbox class="agree__box" value="accepted" t-class-border="agree__no-border" />
+        </t-checkbox-group>
         <text class="agree__text" bindtap="onToggleTerms">我已阅读并同意</text>
-        <text class="agree__link" bindtap="onOpenTerms">《学员须知》</text>
+        <text class="agree__link" catchtap="onOpenTerms">《学员须知》</text>
       </view>
-      <button
-        class="submit {{submitDisabled ? 'submit--disabled' : ''}}"
-        loading="{{submitLoading}}"
-        disabled="{{submitDisabled}}"
-        bindtap="onTapSubmit"
-      >{{submitButtonText}}</button>
+      <view class="submit-wrap" bindtap="onTapSubmit">
+        <t-button
+          class="submit"
+          style="width: 100%"
+          theme="primary"
+          size="large"
+          block
+          loading="{{submitLoading}}"
+          disabled="{{submitDisabled}}"
+          bind:tap="onTapSubmit"
+        >{{submitButtonText}}</t-button>
+      </view>
     </view>
+
   </block>
 
-  <view wx:if="{{termsVisible}}" class="mask" bindtap="onCloseTerms"></view>
-  <view wx:if="{{termsVisible}}" class="sheet">
-    <view class="sheet__head">
-      <text class="sheet__title">学员须知</text>
+  <t-popup
+    visible="{{termsVisible}}"
+    placement="bottom"
+    close-on-overlay-click="{{true}}"
+    bind:visible-change="onTermsVisibleChange"
+  >
+    <view class="sheet">
+      <view class="sheet__head">
+        <text class="sheet__title">学员须知</text>
+      </view>
+      <scroll-view class="sheet__body" scroll-y="true">
+        <text class="sheet__text">{{termsText}}</text>
+      </scroll-view>
+      <view class="sheet__foot">
+        <view class="sheet__btnwrap" bindtap="onCloseTerms">
+          <t-button class="sheet__button" style="width: 100%" theme="light" size="large" block bind:tap="onCloseTerms">我已阅读</t-button>
+        </view>
+      </view>
     </view>
-    <scroll-view class="sheet__body" scroll-y="true">
-      <text class="sheet__text">{{termsText}}</text>
-    </scroll-view>
-    <view class="sheet__foot">
-      <button class="sheet__button" bindtap="onCloseTerms">我已阅读</button>
-    </view>
-  </view>
+  </t-popup>
 </view>

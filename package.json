@@ -7,13 +7,14 @@
   "scripts": {
     "test": "node --import ./tools/ts-hook.mjs --test --test-reporter=./tools/test-reporter.mjs tests/",
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
-    "states": "node --import ./tools/ts-hook.mjs tools/build-state-html.mjs",
-    "shots": "python tools/render-states.py",
-    "layout": "python tools/layout-check.py",
-    "check:all": "node tools/run-checks.mjs"
+    "check:all": "node tools/run-checks.mjs",
+    "evidence": "node tools/sim-evidence.mjs"
   },
   "devDependencies": {
     "miniprogram-automator": "^0.13.0",
     "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "1.18.0"
   }
 }

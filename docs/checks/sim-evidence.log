@@ -1,6 +1,6 @@
 # 真实模拟器取证（miniprogram-automator 驱动 微信开发者工具 模拟器）
 # 通道: ws://<auto 端点>
-# 开始: 2026-12-01T09:28:19.935Z  结束: 2026-12-01T09:33:13.557Z
+# 开始: 2026-12-01T18:25:43.136Z  结束: 2026-12-01T18:31:03.499Z
 # 每个状态一个独立会话，失败按状态重试，最多 3 次
 
 [phase] confirm-entitlement-unchecked ok attempts=1
@@ -59,7 +59,7 @@ PASS	AC3	连点过程中按钮进入提交中	expected=提交中	actual=提交�
 PASS	AC3	连点过程中按钮不可点	expected=true	actual=true
 PASS	AC3	连点 1 秒后 mock 仍只收到 1 次请求	expected=1	actual=1
 PASS	AC3	整个在途窗口内 mock 始终只收到 1 次请求	expected=1	actual=1
-PASS	AC3	整段流程只用一个幂等键	expected=7ea0a713-fe91-44df-a571-55e1a3cfac8e	actual=7ea0a713-fe91-44df-a571-55e1a3cfac8e
+PASS	AC3	整段流程只用一个幂等键	expected=86dcbbb3-1c76-4113-a042-3322a89e54c8	actual=86dcbbb3-1c76-4113-a042-3322a89e54c8
 PASS	AC4	报名成功标题	expected=报名成功	actual=报名成功
 PASS	AC4	报名成功引导订阅课前提醒	expected=true	actual=true
 PASS	AC4	报名成功语气	expected=success	actual=success
@@ -76,27 +76,27 @@ PASS	AC4	失败态提供返回详情按钮	expected=返回课程详情	actual=�
 PASS	AC4	第二条失败文案随 signup_state 变化	expected=该课期报名已截止，可查看后续期次	actual=该课期报名已截止，可查看后续期次
 
 # 连点试验（页面级，真实点击事件）
-taps=3 burst_ms=5 idempotency_key=7ea0a713-fe91-44df-a571-55e1a3cfac8e
+taps=3 burst_ms=17 idempotency_key=86dcbbb3-1c76-4113-a042-3322a89e54c8
 inFlight(+80ms): {"btn":"提交中","disabled":true,"loading":true,"count":1}
 afterBurst(+480ms): {"btn":"提交中","count":1}
 stillOne(+1080ms): {"btn":"提交中","count":1}
 
 # 截图
-sim-01-confirm-entitlement-unchecked.png	488x1052	130781B	权益课未勾选：权益提示与审核提示同在，提交按钮置灰
-sim-02-confirm-free-unchecked.png	488x1052	111993B	免费课未勾选：整行权益提示不存在，取消为 48 小时
-sim-03-confirm-free-checked.png	488x1052	114162B	免费课已勾选：按钮变可用主色，页面仍无权益提示
-sim-04-confirm-terms-sheet.png	488x1052	177107B	《学员须知》底部弹层：正文与我已阅读按钮，背景压暗
-sim-05-confirm-entitlement-checked.png	488x1052	132827B	权益课已勾选：按钮可用，权益提示仍在
-sim-06-confirm-guest-visitor.png	488x1052	132573B	非会员：报名人一栏只出现授权手机号后 4 位
-sim-07-confirm-submitting.png	488x1052	161490B	点按提交后按钮进入提交中并置灰，请求在途
-sim-07b-result-after-submit.png	488x1052	51635B	同一条流程走到底：提交成功后进入结果页（registered）
-sim-08-confirm-submit-failed.png	488x1052	143946B	提交失败：展示失败原因，按钮恢复可点并变重新提交
-sim-09-confirm-rapid-click-settled.png	488x1052	161442B	连点 3 次后的页面：按钮处于提交中，只发出过一次请求
-sim-10-result-registered.png	488x1052	52925B	结果页 registered：报名成功与订阅课前提醒
-sim-11-result-registered-subscribed.png	488x1052	50763B	结果页 registered：订阅课前提醒后的已开启态
-sim-12-result-waitlisted.png	488x1052	46778B	结果页 waitlisted：候补成功与候补位次 第 3 位
-sim-13-result-pending-review.png	488x1052	42855B	结果页 pending_review：已提交待审核
-sim-14-result-failed-quota-full.png	488x1052	49852B	结果页 failed / quota_full：失败原因与返回课程详情
-sim-15-result-failed-signup-closed.png	488x1052	53439B	结果页 failed / signup_closed：文案随 signup_state 变化
+shot-01-confirm-entitlement-unchecked.png	488x1052	130938B	权益课未勾选：权益提示与审核提示同在，提交按钮置灰
+shot-02-confirm-free-unchecked.png	488x1052	112399B	免费课未勾选：整行权益提示不存在，取消为 48 小时
+shot-03-confirm-free-checked.png	488x1052	113768B	免费课已勾选：按钮变可用主色，页面仍无权益提示
+shot-04-confirm-terms-sheet.png	488x1052	166573B	《学员须知》底部弹层：正文与我已阅读按钮，背景压暗
+shot-05-confirm-entitlement-checked.png	488x1052	132180B	权益课已勾选：按钮可用，权益提示仍在
+shot-06-confirm-guest-visitor.png	488x1052	133491B	非会员：报名人一栏只出现授权手机号后 4 位
+shot-07-confirm-submitting.png	488x1052	158291B	点按提交后按钮进入提交中并置灰，请求在途
+shot-07b-result-after-submit.png	488x1052	51442B	同一条流程走到底：提交成功后进入结果页（registered）
+shot-08-confirm-submit-failed.png	488x1052	104401B	提交失败：展示失败原因，按钮恢复可点并变重新提交
+shot-09-confirm-rapid-click-settled.png	488x1052	158347B	连点 3 次后的页面：按钮处于提交中，只发出过一次请求
+shot-10-result-registered.png	488x1052	52975B	结果页 registered：报名成功与订阅课前提醒
+shot-11-result-registered-subscribed.png	488x1052	51550B	结果页 registered：订阅课前提醒后的已开启态
+shot-12-result-waitlisted.png	488x1052	46787B	结果页 waitlisted：候补成功与候补位次 第 3 位
+shot-13-result-pending-review.png	488x1052	42861B	结果页 pending_review：已提交待审核
+shot-14-result-failed-quota-full.png	488x1052	56289B	结果页 failed / quota_full：失败原因与返回课程详情
+shot-15-result-failed-signup-closed.png	488x1052	57778B	结果页 failed / signup_closed：文案随 signup_state 变化
 
 SUMMARY phases=16 ok=16 shots=16 assertions=54 passed=54 failed=0

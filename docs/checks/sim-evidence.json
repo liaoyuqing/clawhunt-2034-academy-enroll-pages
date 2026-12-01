@@ -1,6 +1,6 @@
 {
   "ws": "ws://<auto 端点>",
-  "startedAt": "2026-12-01T09:28:19.935Z",
+  "startedAt": "2026-12-01T18:25:43.136Z",
   "phases": [
     {
       "name": "confirm-entitlement-unchecked",
@@ -440,8 +440,8 @@
     {
       "group": "AC3",
       "name": "整段流程只用一个幂等键",
-      "expected": "7ea0a713-fe91-44df-a571-55e1a3cfac8e",
-      "actual": "7ea0a713-fe91-44df-a571-55e1a3cfac8e",
+      "expected": "86dcbbb3-1c76-4113-a042-3322a89e54c8",
+      "actual": "86dcbbb3-1c76-4113-a042-3322a89e54c8",
       "pass": true
     },
     {
@@ -545,138 +545,138 @@
   ],
   "shots": [
     {
-      "file": "sim-01-confirm-entitlement-unchecked.png",
+      "file": "shot-01-confirm-entitlement-unchecked.png",
       "phase": "confirm-entitlement-unchecked",
       "note": "权益课未勾选：权益提示与审核提示同在，提交按钮置灰",
       "width": 488,
       "height": 1052,
-      "bytes": 130781
+      "bytes": 130938
     },
     {
-      "file": "sim-02-confirm-free-unchecked.png",
+      "file": "shot-02-confirm-free-unchecked.png",
       "phase": "confirm-free-unchecked",
       "note": "免费课未勾选：整行权益提示不存在，取消为 48 小时",
       "width": 488,
       "height": 1052,
-      "bytes": 111993
+      "bytes": 112399
     },
     {
-      "file": "sim-03-confirm-free-checked.png",
+      "file": "shot-03-confirm-free-checked.png",
       "phase": "confirm-free-checked",
       "note": "免费课已勾选：按钮变可用主色，页面仍无权益提示",
       "width": 488,
       "height": 1052,
-      "bytes": 114162
+      "bytes": 113768
     },
     {
-      "file": "sim-04-confirm-terms-sheet.png",
+      "file": "shot-04-confirm-terms-sheet.png",
       "phase": "confirm-terms-sheet",
       "note": "《学员须知》底部弹层：正文与我已阅读按钮，背景压暗",
       "width": 488,
       "height": 1052,
-      "bytes": 177107
+      "bytes": 166573
     },
     {
-      "file": "sim-05-confirm-entitlement-checked.png",
+      "file": "shot-05-confirm-entitlement-checked.png",
       "phase": "confirm-entitlement-checked",
       "note": "权益课已勾选：按钮可用，权益提示仍在",
       "width": 488,
       "height": 1052,
-      "bytes": 132827
+      "bytes": 132180
     },
     {
-      "file": "sim-06-confirm-guest-visitor.png",
+      "file": "shot-06-confirm-guest-visitor.png",
       "phase": "confirm-guest-visitor",
       "note": "非会员：报名人一栏只出现授权手机号后 4 位",
       "width": 488,
       "height": 1052,
-      "bytes": 132573
+      "bytes": 133491
     },
     {
-      "file": "sim-07-confirm-submitting.png",
+      "file": "shot-07-confirm-submitting.png",
       "phase": "confirm-submitting",
       "note": "点按提交后按钮进入提交中并置灰，请求在途",
       "width": 488,
       "height": 1052,
-      "bytes": 161490
+      "bytes": 158291
     },
     {
-      "file": "sim-07b-result-after-submit.png",
+      "file": "shot-07b-result-after-submit.png",
       "phase": "confirm-submit-success",
       "note": "同一条流程走到底：提交成功后进入结果页（registered）",
       "width": 488,
       "height": 1052,
-      "bytes": 51635
+      "bytes": 51442
     },
     {
-      "file": "sim-08-confirm-submit-failed.png",
+      "file": "shot-08-confirm-submit-failed.png",
       "phase": "confirm-submit-failed",
       "note": "提交失败：展示失败原因，按钮恢复可点并变重新提交",
       "width": 488,
       "height": 1052,
-      "bytes": 143946
+      "bytes": 104401
     },
     {
-      "file": "sim-09-confirm-rapid-click-settled.png",
+      "file": "shot-09-confirm-rapid-click-settled.png",
       "phase": "rapid-click",
       "note": "连点 3 次后的页面：按钮处于提交中，只发出过一次请求",
       "width": 488,
       "height": 1052,
-      "bytes": 161442
+      "bytes": 158347
     },
     {
-      "file": "sim-10-result-registered.png",
+      "file": "shot-10-result-registered.png",
       "phase": "result-registered",
       "note": "结果页 registered：报名成功与订阅课前提醒",
       "width": 488,
       "height": 1052,
-      "bytes": 52925
+      "bytes": 52975
     },
     {
-      "file": "sim-11-result-registered-subscribed.png",
+      "file": "shot-11-result-registered-subscribed.png",
       "phase": "result-registered-subscribed",
       "note": "结果页 registered：订阅课前提醒后的已开启态",
       "width": 488,
       "height": 1052,
-      "bytes": 50763
+      "bytes": 51550
     },
     {
-      "file": "sim-12-result-waitlisted.png",
+      "file": "shot-12-result-waitlisted.png",
       "phase": "result-waitlisted",
       "note": "结果页 waitlisted：候补成功与候补位次 第 3 位",
       "width": 488,
       "height": 1052,
-      "bytes": 46778
+      "bytes": 46787
     },
     {
-      "file": "sim-13-result-pending-review.png",
+      "file": "shot-13-result-pending-review.png",
       "phase": "result-pending-review",
       "note": "结果页 pending_review：已提交待审核",
       "width": 488,
       "height": 1052,
-      "bytes": 42855
+      "bytes": 42861
     },
     {
-      "file": "sim-14-result-failed-quota-full.png",
+      "file": "shot-14-result-failed-quota-full.png",
       "phase": "result-failed-quota-full",
       "note": "结果页 failed / quota_full：失败原因与返回课程详情",
       "width": 488,
       "height": 1052,
-      "bytes": 49852
+      "bytes": 56289
     },
     {
-      "file": "sim-15-result-failed-signup-closed.png",
+      "file": "shot-15-result-failed-signup-closed.png",
       "phase": "result-failed-signup-closed",
       "note": "结果页 failed / signup_closed：文案随 signup_state 变化",
       "width": 488,
       "height": 1052,
-      "bytes": 53439
+      "bytes": 57778
     }
   ],
   "rapidClick": {
-    "burstMs": 5,
+    "burstMs": 17,
     "taps": 3,
-    "keyAtStart": "7ea0a713-fe91-44df-a571-55e1a3cfac8e",
+    "keyAtStart": "86dcbbb3-1c76-4113-a042-3322a89e54c8",
     "inFlight": {
       "route": "pages/academy/enroll/confirm/confirm",
       "courseName": "产业资源对接实战工作坊",
@@ -700,7 +700,7 @@
       "submitErrorText": null,
       "loading": false,
       "callCount": 1,
-      "idempotencyKey": "7ea0a713-fe91-44df-a571-55e1a3cfac8e"
+      "idempotencyKey": "86dcbbb3-1c76-4113-a042-3322a89e54c8"
     },
     "afterBurst": {
       "route": "pages/academy/enroll/confirm/confirm",
@@ -725,7 +725,7 @@
       "submitErrorText": null,
       "loading": false,
       "callCount": 1,
-      "idempotencyKey": "7ea0a713-fe91-44df-a571-55e1a3cfac8e"
+      "idempotencyKey": "86dcbbb3-1c76-4113-a042-3322a89e54c8"
     },
     "stillOne": {
       "route": "pages/academy/enroll/confirm/confirm",
@@ -750,10 +750,10 @@
       "submitErrorText": null,
       "loading": false,
       "callCount": 1,
-      "idempotencyKey": "7ea0a713-fe91-44df-a571-55e1a3cfac8e"
+      "idempotencyKey": "86dcbbb3-1c76-4113-a042-3322a89e54c8"
     }
   },
-  "finishedAt": "2026-12-01T09:33:13.557Z",
+  "finishedAt": "2026-12-01T18:31:03.499Z",
   "summary": {
     "phases": 16,
     "phasesOk": 16,

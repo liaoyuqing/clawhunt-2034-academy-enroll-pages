@@ -14,6 +14,16 @@ import {
 interface ConfirmPageData extends ConfirmViewModel {
   loading: boolean;
   termsVisible: boolean;
+  /** t-checkbox-group 的受控值；来源始终是 guard.termsAccepted。 */
+  termsValue: string[];
+}
+
+interface TermsGroupChangeEvent {
+  detail: { value?: string[] };
+}
+
+interface PopupVisibleEvent {
+  detail: { visible?: boolean };
 }
 
 interface ConfirmQuery {
@@ -43,6 +53,7 @@ Page({
   data: {
     loading: true,
     termsVisible: false,
+    termsValue: [] as string[],
     courseName: '',
     sessionLabel: '',
     timeText: '',
@@ -111,12 +122,30 @@ Page({
       guard: this.guard,
       submitErrorText: this.submitError,
     });
-    this.setData({ ...view, ...extra });
+    this.setData({
+      ...view,
+      // 勾选状态仍是 guard 的单一来源，组件组只镜像它。
+      termsValue: this.guard.termsAccepted ? ['accepted'] : [],
+      ...extra,
+    });
   },
 
   onToggleTerms() {
     this.guard.termsAccepted = !this.guard.termsAccepted;
     this.refreshView();
+  },
+
+  /** t-checkbox-group 的 change：勾选态仍写回 guard，再经 refreshView 单向刷新。 */
+  onTermsGroupChange(event: TermsGroupChangeEvent) {
+    const values = event?.detail?.value ?? [];
+    this.guard.termsAccepted = values.indexOf('accepted') >= 0;
+    this.refreshView();
+  },
+
+  /** t-popup 的 visible-change：只同步可见性，不碰勾选态。 */
+  onTermsVisibleChange(event: PopupVisibleEvent) {
+    const visible = event?.detail?.visible ?? false;
+    this.setData({ termsVisible: visible });
   },
 
   onOpenTerms() {

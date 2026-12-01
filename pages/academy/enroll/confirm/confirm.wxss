@@ -62,42 +62,13 @@ page {
   background: rgba(255, 255, 255, 0.16);
 }
 
+/* 课期信息用 TDesign 的 t-cell-group / t-cell 渲染，外层只负责圆角与投影。 */
 .card {
   margin: -24rpx 24rpx 0;
-  padding: 8rpx 28rpx;
-  background: #ffffff;
   border-radius: 24rpx;
+  overflow: hidden;
   box-shadow: 0 8rpx 32rpx rgba(15, 42, 67, 0.08);
 }
-
-.row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24rpx;
-  padding: 26rpx 0;
-  border-bottom: 1rpx solid #eef1f4;
-}
-
-.row--last {
-  border-bottom: none;
-}
-
-.row__label {
-  flex: none;
-  width: 140rpx;
-  font-size: 26rpx;
-  color: #76828f;
-}
-
-.row__value {
-  flex: 1;
-  text-align: right;
-  font-size: 28rpx;
-  color: #1b2733;
-  line-height: 1.5;
-}
-
 .entitlement {
   display: flex;
   align-items: center;
@@ -192,86 +163,53 @@ page {
 .agree {
   display: flex;
   align-items: center;
-  gap: 12rpx;
-  padding: 8rpx 4rpx 24rpx;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  padding: 8rpx 4rpx 20rpx;
 }
 
 .agree__box {
   flex: none;
-  width: 34rpx;
-  height: 34rpx;
-  border-radius: 8rpx;
-  border: 2rpx solid #b9c2cc;
-  background: #ffffff;
-  box-sizing: border-box;
 }
 
-.agree__box--on {
-  border-color: #1f6feb;
-  background: #1f6feb;
-}
-
-.agree__tick {
-  display: block;
-  font-size: 22rpx;
-  line-height: 30rpx;
-  text-align: center;
-  color: #ffffff;
+/* 勾选框是行内单控件，不需要 TDesign 默认的列表分隔线。 */
+.agree__no-border {
+  display: none;
 }
 
 .agree__text {
-  font-size: 25rpx;
-  color: #5a6672;
+  font-size: 27rpx;
+  color: #2a3644;
+  padding: 8rpx 0;
 }
 
 .agree__link {
   font-size: 25rpx;
   color: #1f6feb;
+  padding: 8rpx 0;
+}
+
+.submit-wrap {
+  display: block;
+  width: 100%;
 }
 
 .submit {
+  display: block;
   width: 100%;
-  height: 88rpx;
-  line-height: 88rpx;
-  font-size: 30rpx;
-  font-weight: 500;
-  color: #ffffff;
-  background: #1f6feb;
-  border-radius: 44rpx;
-  border: none;
 }
 
-.submit--disabled {
-  background: #d7dde5;
-  color: #ffffff;
+.sheet__btnwrap {
+  display: block;
+  width: 100%;
 }
 
-.submit::after {
-  border: none;
-}
-
-.mask {
-  position: fixed;
-  left: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(15, 26, 38, 0.45);
-  z-index: 10;
-}
-
+/* t-popup 自带遮罩与层级，这里只排内容区的版式。 */
 .sheet {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 11;
-  background: #ffffff;
-  border-radius: 28rpx 28rpx 0 0;
   padding: 32rpx 32rpx 24rpx;
-  max-height: 76vh;
   display: flex;
   flex-direction: column;
+  max-height: 76vh;
 }
 
 .sheet__head {
@@ -300,19 +238,4 @@ page {
 
 .sheet__foot {
   padding-top: 16rpx;
-}
-
-.sheet__button {
-  width: 100%;
-  height: 84rpx;
-  line-height: 84rpx;
-  font-size: 29rpx;
-  color: #1f6feb;
-  background: #eef4ff;
-  border-radius: 42rpx;
-  border: none;
-}
-
-.sheet__button::after {
-  border: none;
 }

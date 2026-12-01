@@ -27,11 +27,11 @@ if (!WS) {
 }
 // 端点只在本机用；写进日志与证据清单时去掉主机与端口，避免把本机地址固化进仓库。
 const WS_MASKED = WS.replace(/\/\/[^/]+\/?$/, '//<auto 端点>');
-const OUT_DIR = argOf('--out', 'docs/screens-sim');
+const OUT_DIR = argOf('--out', 'docs/screens');
 const CHECK_DIR = 'docs/checks';
 const CONFIRM = '/pages/academy/enroll/confirm/confirm';
 const RESULT = '/pages/academy/enroll/result/result';
-const PREFIX = argOf('--prefix', 'sim');
+const PREFIX = argOf('--prefix', 'shot');
 // 只跑某一个状态，便于单独补拍某张图而不必重跑整轮。
 const ONLY = argOf('--only', '');
 
@@ -113,6 +113,14 @@ async function openSession(phase) {
     const buf = fs.readFileSync(file);
     api.shots.push({ file: name + '.png', phase: phase.name, note, width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), bytes });
     await sleep(350);
+  };
+
+  // 页面比模拟器可视区高时，截全按钮状态需要先滚到底部；滚动是真实交互，不是裁剪。
+  api.scrollBottom = async () => {
+    await withRetry('scrollBottom', () =>
+      mp.evaluate(() => new Promise((resolve) => wx.pageScrollTo({ scrollTop: 20000, duration: 0, complete: () => resolve(true) }))),
+    );
+    await sleep(400);
   };
 
   api.readConfirm = () =>
@@ -255,7 +263,7 @@ const phases = [
     name: 'confirm-free-checked',
     run: async (s) => {
       await s.rel(CONFIRM + '?' + FREE);
-      await s.tap('.agree__box');
+      await s.tap('.agree__text');
       const c = await s.readConfirm();
       s.assert('AC2', '免费课勾选后按钮可点', false, c.submitDisabled);
       s.assert('AC2', '免费课勾选态为真', true, c.termsAccepted);
@@ -272,7 +280,7 @@ const phases = [
       s.assert('AC2', '点《学员须知》打开弹层', true, c.termsVisible);
       s.assert('AC2', '弹层正文非空', true, (await s.readConfirm()).termsAccepted !== null);
       await s.shot(PREFIX + '-04-confirm-terms-sheet', '《学员须知》底部弹层：正文与我已阅读按钮，背景压暗');
-      await s.tap('.sheet__button');
+      await s.tap('.sheet__btnwrap');
       c = await s.readConfirm();
       s.assert('AC2', '点我已阅读关闭弹层', false, c.termsVisible);
     },
@@ -281,7 +289,7 @@ const phases = [
     name: 'confirm-entitlement-checked',
     run: async (s) => {
       await s.rel(CONFIRM + '?' + ENTITLEMENT);
-      await s.tap('.agree__box');
+      await s.tap('.agree__text');
       const c = await s.readConfirm();
       s.assert('AC1', '权益课勾选后权益提示仍在', true, c.showEntitlementTip);
       s.assert('AC2', '权益课勾选后按钮可点', false, c.submitDisabled);
@@ -303,8 +311,8 @@ const phases = [
     run: async (s) => {
       // 把 mock 时延拉到 30 秒：观察窗口足够长，截图期间请求仍在途，不会拍到跳转后的页面。
       await s.rel(CONFIRM + '?' + ENTITLEMENT + '&latency=30000');
-      await s.tap('.agree__box');
-      const pending = s.tap('.submit').catch(() => {});
+      await s.tap('.agree__text');
+      const pending = s.tap('.submit-wrap').catch(() => {});
       await sleep(150);
       const c = await s.readConfirm();
       s.assert('AC2', '提交中按钮文案', '提交中', c.submitButtonText);
@@ -320,8 +328,8 @@ const phases = [
     name: 'confirm-submit-success',
     run: async (s) => {
       await s.rel(CONFIRM + '?' + ENTITLEMENT);
-      await s.tap('.agree__box');
-      await s.tap('.submit');
+      await s.tap('.agree__text');
+      await s.tap('.submit-wrap');
       const top = await s.waitStackTop('pages/academy/enroll/result/result', 30000);
       s.assert('AC2', '提交成功后自动进入结果页', 'pages/academy/enroll/result/result', top);
       const r = await s.readResult();
@@ -333,14 +341,15 @@ const phases = [
     name: 'confirm-submit-failed',
     run: async (s) => {
       await s.rel(CONFIRM + '?courseId=crs-2f7a41&viewer=member&scenario=network_error');
-      await s.tap('.agree__box');
-      await s.tap('.submit');
+      await s.tap('.agree__text');
+      await s.tap('.submit-wrap');
       await sleep(1200);
       const c = await s.readConfirm();
       s.assert('AC2', '提交失败出现失败提示', true, c.showSubmitError);
       s.assert('AC2', '失败提示文案', '提交未成功：网络连接已中断，请稍后重试', c.submitErrorText);
       s.assert('AC2', '失败后按钮恢复可点', false, c.submitDisabled);
       s.assert('AC2', '失败后按钮文案变重新提交', '重新提交', c.submitButtonText);
+      await s.scrollBottom();
       await s.shot(PREFIX + '-08-confirm-submit-failed', '提交失败：展示失败原因，按钮恢复可点并变重新提交');
     },
   },
@@ -349,10 +358,10 @@ const phases = [
     run: async (s) => {
       // 时延拉到 4 秒，保证三次连点全部落在第一次请求的在途窗口内。
       await s.rel(CONFIRM + '?' + ENTITLEMENT + '&latency=4000');
-      await s.tap('.agree__box');
+      await s.tap('.agree__text');
       const before = await s.readConfirm();
       const page = await s.mp.currentPage();
-      const button = await page.$('.submit');
+      const button = await page.$('.submit-wrap');
       const t0 = Date.now();
       // 三次连点之间不做任何等待，模拟手指连击。
       await Promise.all([button.tap(), button.tap(), button.tap()]);
@@ -389,11 +398,11 @@ const phases = [
     name: 'result-registered-subscribed',
     run: async (s) => {
       await s.rel(RESULT + '?state=registered&signup=ok&pos=');
-      await s.tap('.reminder__button');
+      await s.tap('.reminder__wrap');
       let subscribed = await s.waitValue(s.readResult, (x) => x.reminderSubscribed, true, 6000);
       if (subscribed !== true) {
         // 首次点击偶发落空（自动化通道丢事件），再点一次并重新等待。
-        await s.tap('.reminder__button');
+        await s.tap('.reminder__wrap');
         subscribed = await s.waitValue(s.readResult, (x) => x.reminderSubscribed, true, 9000);
       }
       s.assert('AC4', '点订阅后状态切换', true, subscribed === true);
@@ -525,5 +534,22 @@ lines.push('SUMMARY phases=' + journal.summary.phases + ' ok=' + journal.summary
 if (fatal) lines.push('FATAL ' + fatal);
 
 fs.writeFileSync(path.join(CHECK_DIR, 'sim-evidence.log'), lines.join('\n') + '\n', 'utf8');
+
+// 按 AC 分组的断言清单：返修说明里引用的就是这份逐条证据，格式与截图日志分开，便于逐行比对。
+const acLines = [];
+acLines.push('# 按 AC 分组的断言明细（同一次模拟器取证运行导出）');
+acLines.push('# 结果列：PASS 表示实际值与期望值一致');
+acLines.push('');
+for (const group of ['AC1', 'AC2', 'AC3', 'AC4']) {
+  const items = journal.assertions.filter((a) => a.group === group);
+  if (items.length === 0) continue;
+  acLines.push('[' + group + '] ' + items.length + ' 条');
+  for (const a of items) {
+    acLines.push((a.pass ? 'PASS' : 'FAIL') + '\t' + a.name + '\texpected=' + a.expected + '\tactual=' + a.actual);
+  }
+  acLines.push('');
+}
+acLines.push('SUMMARY assertions=' + journal.summary.assertions + ' passed=' + journal.summary.passed + ' failed=' + journal.summary.failed);
+fs.writeFileSync(path.join(CHECK_DIR, 'ac-states.log'), acLines.join('\n') + '\n', 'utf8');
 process.stdout.write(lines.join('\n') + '\n');
 if (journal.summary.failed > 0 || fatal) process.exitCode = 1;

@@ -57,9 +57,7 @@ export function buildResultView(input: {
       typeof waitlistPosition === 'number' && waitlistPosition > 0 ? waitlistPosition : null;
     return {
       title: '候补成功',
-      description: position
-        ? '名额已满，你已进入候补队列，有位次释放时按顺序通知你。'
-        : '名额已满，你已进入候补队列，有位次释放时按顺序通知你。',
+      description: '名额已满，你已进入候补队列，有位次释放时按顺序通知你。',
       tone: 'waitlist',
       showReminderSubscribe: false,
       waitlistText: position ? `候补位次 第 ${position} 位` : '候补位次 待运营确认',
@@ -82,7 +80,7 @@ export function buildResultView(input: {
 
   return {
     title: '报名未完成',
-    description: signupStateText(signupState),
+    description: '本次报名未完成，可返回课程详情查看其它期次，或稍后重试。',
     tone: 'failure',
     showReminderSubscribe: false,
     waitlistText: null,
