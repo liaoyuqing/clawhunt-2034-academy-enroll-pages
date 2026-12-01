@@ -12,7 +12,7 @@ pages/academy/enroll/confirm/  报名确认页（.ts / .wxml / .wxss / .json）
 pages/academy/enroll/result/   报名结果页（.ts / .wxml / .wxss / .json）
 logic/                         与 wx 无关的纯逻辑：格式化、幂等键、提交闸门、状态归约
 mock/                          课期与报名人数据、报名接口 mock（对接点见下）
-miniprogram_npm/               TDesign 的 npm 构建产物（由开发者工具「构建 npm」生成，随仓库提供）
+miniprogram_npm/               TDesign 的 npm 构建产物（导入开发者工具后点一次「构建 npm」生成，不入库）
 tests/                         node:test 单元测试与页面交互测试
 tools/                         TS 解析钩子、小程序运行时替身、模拟器取证脚本
 docs/screens/                  16 张微信开发者工具模拟器截图 + INDEX.md 逐张说明
@@ -28,7 +28,7 @@ docs/checks/                   全部检查的原始日志与机器可读断言
 
 小程序运行时只依赖 `tdesign-miniprogram` 一个组件库，其余没有网络 SDK、数据库或缓存。`typescript` 与 `miniprogram-automator` 只在开发和取证时用。
 
-组件库的构建产物已随仓库提交在 `miniprogram_npm/tdesign-miniprogram`，因此克隆后无需再构建即可导入开发者工具；改了依赖版本时用 `wechatide -c project-action build_npm --project <小程序目录>` 重新生成。
+组件库以 npm 依赖形式声明（`tdesign-miniprogram` 固定 `1.18.0`），克隆后先 `npm install`，再在开发者工具里点一次「工具 → 构建 npm」生成 `miniprogram_npm/tdesign-miniprogram`（该产物按机器生成，故不入库）；命令行为 `wechatide -c project-action build_npm --project <小程序目录>`。
 
 ```
 npm install          # tdesign-miniprogram + typescript + miniprogram-automator

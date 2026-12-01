@@ -7,7 +7,7 @@
 3. AppID 填客户自有小程序的 AppID。仓库里 `project.config.json` 的 `appid` 是交付验证用的团队接口测试号，替换成客户自己的即可，代码与配置不需要改。
 4. 基础库选 3.5.5 或以上（本次截图在 3.18.2 上跑通），编译模式选「普通编译」。
 5. `project.config.json` 的 `setting.useCompilerPlugins` 已声明 `typescript`，页面是 `.ts`，不要取消这个插件，否则会报找不到 `confirm.js`。
-6. 菜单「工具 → 构建 npm」一次，之后 `miniprogram_npm/tdesign-miniprogram` 就绪；仓库里已经带了这份产物，重新构建只为在换版本后刷新。
+6. 菜单「工具 → 构建 npm」一次，生成 `miniprogram_npm/tdesign-miniprogram` 后组件才能被解析；这一步产物按机器生成、不入库，克隆或换版本后都要重做。
 
 ## 逐个状态复现
 
