@@ -95,6 +95,18 @@ npm run check:all    # 依次跑上面全部步骤，原始日志写 docs/checks
 | `docs/checks/layout.log` | 15 个状态页关键元素几何校验 | states=15 problems=0 exit=0 |
 | `docs/checks/summary.log` | 上述步骤汇总 | steps=5 failed=0 |
 
+## 独立复跑验证
+
+把公开仓库的源码压缩包下载到一个空目录后重新执行，确认仓库里的东西是自洽可跑的（不依赖本地残留）：
+
+| 命令 | 实测结果 |
+| --- | --- |
+| `npm install` | 装入 typescript 一个依赖，exit=0 |
+| `npm run typecheck` | exit=0 |
+| `npm test` | `SUMMARY total=45 pass=45 fail=0` |
+| `npm run states` | `assertions=63 passed=63 failed=0` |
+| `npm run shots` | `shots=15` |
+| `npm run layout` | `states=15 problems=0` |
 ## 截图与取证方式
 
 `docs/screens/` 下 15 张 PNG 是真实渲染结果：`tools/build-state-html.mjs` 用工程内真正的 `.wxml` / `.wxss` 和真正的页面逻辑渲染出 HTML，`tools/render-states.py` 再用本机 Microsoft Edge（Chromium 内核，Playwright 无头驱动）在 390 宽视口、2 倍像素密度下截图。逐张对应的状态与生成命令见 `docs/screens/INDEX.md`。
@@ -110,4 +122,5 @@ npm run check:all    # 依次跑上面全部步骤，原始日志写 docs/checks
 - 结果是 mock 返回，真实的后端幂等去重、候补位次计算、审核流转都没有联调。
 - 「订阅课前提醒」当前只切换本地按钮状态并给出提示，真实订阅需要后端消息模板 ID 与用户授权，属后续工单。
 - 页面未做骨架屏与首屏缓存；课期详情加载期间只显示一行加载提示。
+- 确认页「已勾选且须知弹层同屏」这一状态做了 3 条断言，但画面与 `shot-04-confirm-terms-sheet.png` 逐字节相同（弹层盖住下半屏），为免用重复图充数只保留断言、不重复存图。
 - 未覆盖真机与低版本基础库的兼容性验证。
