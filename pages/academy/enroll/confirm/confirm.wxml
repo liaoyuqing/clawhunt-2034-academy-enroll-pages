@@ -51,6 +51,11 @@
       <text class="notice__text">{{cancelPolicyText}}，逾期取消按课期规则处理。</text>
     </view>
 
+    <view wx:if="{{showSubmitError}}" class="notice notice--error">
+      <text class="notice__icon">!</text>
+      <text class="notice__text">{{submitErrorText}}</text>
+    </view>
+
     <view class="spacer"></view>
 
     <view class="footer">

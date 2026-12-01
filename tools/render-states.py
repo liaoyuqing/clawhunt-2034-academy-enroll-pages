@@ -12,6 +12,7 @@ OUT = ROOT / 'docs' / 'screens'
 
 # 截图顺序与 docs/screens/INDEX.md、正文逐条对应。
 SHOTS = [
+    # 前 10 张沿用最初的编号，避免远端仓库出现同名文件的两份历史命名；新增确认页状态接在后面。
     ('confirm-entitlement-unchecked', 'shot-01-confirm-entitlement-unchecked.png', 844),
     ('confirm-free-unchecked', 'shot-02-confirm-free-unchecked.png', 844),
     ('confirm-entitlement-checked', 'shot-03-confirm-entitlement-checked.png', 844),
@@ -22,6 +23,11 @@ SHOTS = [
     ('result-pending-review', 'shot-08-result-pending-review.png', 720),
     ('result-failed', 'shot-09-result-failed-quota-full.png', 760),
     ('result-failed-closed', 'shot-10-result-failed-closed.png', 760),
+    ('confirm-loading', 'shot-11-confirm-loading.png', 600),
+    ('confirm-submitting', 'shot-12-confirm-submitting.png', 900),
+    ('confirm-submitted', 'shot-13-confirm-submitted.png', 900),
+    ('confirm-submit-failed', 'shot-14-confirm-submit-failed.png', 940),
+    ('confirm-free-checked', 'shot-15-confirm-free-checked.png', 844),
 ]
 
 VIEWPORT_WIDTH = 390

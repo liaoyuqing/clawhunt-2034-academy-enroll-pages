@@ -1,7 +1,7 @@
 # command: python tools/render-states.py
 # cwd: <repo root>
 # exit: 0
-# elapsed_ms: 12492
+# elapsed_ms: 11542
 # ---- stdout ----
 shot shot-01-confirm-entitlement-unchecked.png css=390x844 bytes=167401
 shot shot-02-confirm-free-unchecked.png css=390x844 bytes=144847
@@ -13,7 +13,12 @@ shot shot-07-result-waitlisted.png css=390x720 bytes=43893
 shot shot-08-result-pending-review.png css=390x720 bytes=39136
 shot shot-09-result-failed-quota-full.png css=390x760 bytes=47250
 shot shot-10-result-failed-closed.png css=390x760 bytes=50321
-shots=10 manifest=docs\checks\screens-manifest.json
+shot shot-11-confirm-loading.png css=390x600 bytes=11022
+shot shot-12-confirm-submitting.png css=390x900 bytes=166985
+shot shot-13-confirm-submitted.png css=390x900 bytes=167075
+shot shot-14-confirm-submit-failed.png css=390x940 bytes=181866
+shot shot-15-confirm-free-checked.png css=390x844 bytes=145499
+shots=15 manifest=docs\checks\screens-manifest.json
 
 # ---- stderr ----
 

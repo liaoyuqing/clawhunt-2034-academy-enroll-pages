@@ -28,6 +28,26 @@ AC2 | 弹层默认关闭 | false | false | PASS
 AC2 | 弹层打开后 termsVisible | true | true | PASS
 AC2 | 弹层渲染出须知正文 | true | true | PASS
 AC2 | 未开弹层时不渲染须知正文 | false | false | PASS
+AC2 | 加载态展示加载提示 | true | true | PASS
+AC2 | 加载态不渲染课程卡片 | false | false | PASS
+AC2 | 提交中文案 | 提交中 | 提交中 | PASS
+AC2 | 提交中按钮 loading | true | true | PASS
+AC2 | 提交中按钮不可点 | true | true | PASS
+AC2 | 提交中截图含提交中文案 | true | true | PASS
+AC2 | 提交成功文案 | 已提交 | 已提交 | PASS
+AC2 | 提交成功后仍不可点 | true | true | PASS
+AC2 | 提交成功截图含已提交文案 | true | true | PASS
+AC2 | 提交失败展示失败提示 | true | true | PASS
+AC2 | 提交失败文案含原因 | true | true | PASS
+AC2 | 提交失败按钮变重新提交 | 重新提交 | 重新提交 | PASS
+AC2 | 提交失败按钮恢复可点 | false | false | PASS
+AC2 | 提交失败截图含失败提示 | true | true | PASS
+AC2 | 提交失败不出现提交中文案 | false | false | PASS
+AC1 | 免费课已勾选仍无权益提示 | false | false | PASS
+AC1 | 免费课已勾选按钮可点 | false | false | PASS
+AC2 | 已勾选且弹层展开时勾选态保留 | true | true | PASS
+AC2 | 已勾选且弹层展开时渲染须知正文 | true | true | PASS
+AC2 | 已勾选且弹层展开时按钮可点 | false | false | PASS
 AC4 | 报名成功标题 | 报名成功 | 报名成功 | PASS
 AC4 | 报名成功引导订阅课前提醒 | true | true | PASS
 AC4 | 报名成功截图含订阅按钮 | true | true | PASS
@@ -45,7 +65,7 @@ AC4 | 失败态不展示订阅 | false | false | PASS
 AC4 | 报名截止文案取 signup_state | 该课期报名已截止，可查看后续期次 | 该课期报名已截止，可查看后续期次 | PASS
 AC4 | 两种失败态文案不同 | true | true | PASS
 
-# 断言总数: 43
-# 通过: 43
+# 断言总数: 63
+# 通过: 63
 # 失败: 0
-# 渲染状态页: confirm-entitlement-unchecked, confirm-free-unchecked, confirm-guest-visitor, confirm-entitlement-checked, confirm-terms-sheet, result-registered, result-waitlisted, result-pending-review, result-failed, result-failed-closed
+# 渲染状态页: confirm-entitlement-unchecked, confirm-free-unchecked, confirm-guest-visitor, confirm-entitlement-checked, confirm-terms-sheet, confirm-loading, confirm-submitting, confirm-submitted, confirm-submit-failed, confirm-free-checked, result-registered, result-waitlisted, result-pending-review, result-failed, result-failed-closed

@@ -105,6 +105,103 @@
     ]
   },
   {
+    "state": "confirm-loading",
+    "elements": [
+      {
+        "selector": ".loading__text",
+        "found": true,
+        "visible": true,
+        "width": 108.2,
+        "height": 18,
+        "text": "正在加载课期信息"
+      }
+    ]
+  },
+  {
+    "state": "confirm-submitting",
+    "elements": [
+      {
+        "selector": ".submit",
+        "found": true,
+        "visible": true,
+        "width": 365.1,
+        "height": 45.8,
+        "text": "提交中"
+      },
+      {
+        "selector": ".notice--cancel",
+        "found": true,
+        "visible": true,
+        "width": 365.1,
+        "height": 63.1,
+        "text": "退\n开课前 24 小时前可免费取消，逾期取消按课期规则处理。"
+      }
+    ]
+  },
+  {
+    "state": "confirm-submitted",
+    "elements": [
+      {
+        "selector": ".submit",
+        "found": true,
+        "visible": true,
+        "width": 365.1,
+        "height": 45.8,
+        "text": "已提交"
+      },
+      {
+        "selector": ".agree__box--on",
+        "found": true,
+        "visible": true,
+        "width": 17.7,
+        "height": 17.7,
+        "text": "✓"
+      }
+    ]
+  },
+  {
+    "state": "confirm-submit-failed",
+    "elements": [
+      {
+        "selector": ".notice--error",
+        "found": true,
+        "visible": true,
+        "width": 365.1,
+        "height": 42.9,
+        "text": "!\n提交未成功：网络连接已中断，请稍后重试"
+      },
+      {
+        "selector": ".submit",
+        "found": true,
+        "visible": true,
+        "width": 365.1,
+        "height": 45.8,
+        "text": "重新提交"
+      }
+    ]
+  },
+  {
+    "state": "confirm-free-checked",
+    "elements": [
+      {
+        "selector": ".submit",
+        "found": true,
+        "visible": true,
+        "width": 365.1,
+        "height": 45.8,
+        "text": "确认报名"
+      },
+      {
+        "selector": ".agree__box--on",
+        "found": true,
+        "visible": true,
+        "width": 17.7,
+        "height": 17.7,
+        "text": "✓"
+      }
+    ]
+  },
+  {
     "state": "result-registered",
     "elements": [
       {

@@ -1,7 +1,7 @@
 # command: node node_modules/typescript/bin/tsc --noEmit
 # cwd: <repo root>
 # exit: 0
-# elapsed_ms: 773
+# elapsed_ms: 873
 # ---- stdout ----
 
 # ---- stderr ----

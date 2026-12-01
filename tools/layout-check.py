@@ -1,5 +1,8 @@
-# 版式检查：对每个状态页读取关键元素的真实几何与可见文本，确认截图不是空白/错位。
-import json, pathlib, sys
+# 版式检查：对每个状态页读取关键元素的真实几何与可见文本，确认截图不是空白或错位。
+import json
+import pathlib
+import sys
+
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -11,6 +14,11 @@ TARGETS = {
     'confirm-entitlement-checked': ['.submit', '.agree__box--on'],
     'confirm-terms-sheet': ['.sheet', '.sheet__text'],
     'confirm-guest-visitor': ['.row--last'],
+    'confirm-loading': ['.loading__text'],
+    'confirm-submitting': ['.submit', '.notice--cancel'],
+    'confirm-submitted': ['.submit', '.agree__box--on'],
+    'confirm-submit-failed': ['.notice--error', '.submit'],
+    'confirm-free-checked': ['.submit', '.agree__box--on'],
     'result-registered': ['.reminder__button', '.result__title'],
     'result-waitlisted': ['.badge--waitlist', '.result__title'],
     'result-pending-review': ['.result__title'],
@@ -21,8 +29,23 @@ TARGETS = {
 sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
+
+def locate_edge():
+    candidates = [
+        pathlib.Path(r'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'),
+        pathlib.Path(r'C:/Program Files/Microsoft/Edge/Application/msedge.exe'),
+    ]
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    return None
+
+
 def main():
-    edge = pathlib.Path(r'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
+    edge = locate_edge()
+    if edge is None:
+        print('EDGE NOT FOUND', file=sys.stderr)
+        return 1
     report = []
     problems = []
     with sync_playwright() as p:
@@ -55,14 +78,19 @@ def main():
             page.close()
         browser.close()
     out = ROOT / 'docs' / 'checks' / 'layout-check.json'
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + chr(10), encoding='utf-8')
     for entry in report:
         for el in entry['elements']:
-            print(entry['state'] + ' ' + el['selector'] + ' visible=' + str(el.get('visible')) + ' box=' + str(el.get('width')) + 'x' + str(el.get('height')) + ' text=' + el.get('text', ''))
+            print(entry['state'] + ' ' + el['selector']
+                  + ' visible=' + str(el.get('visible'))
+                  + ' box=' + str(el.get('width')) + 'x' + str(el.get('height'))
+                  + ' text=' + el.get('text', '').replace(chr(10), ' '))
     print('states=' + str(len(report)) + ' problems=' + str(len(problems)))
     for item in problems:
         print('PROBLEM ' + item, file=sys.stderr)
     return 0 if not problems else 1
+
 
 if __name__ == '__main__':
     raise SystemExit(main())

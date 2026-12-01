@@ -159,6 +159,19 @@ page {
   background: #4b7cb8;
 }
 
+.notice--error {
+  background: #fdf0ef;
+  border: 1rpx solid #f6cdc9;
+}
+
+.notice--error .notice__icon {
+  background: #cf3b2e;
+}
+
+.notice--error .notice__text {
+  color: #a12f24;
+}
+
 .notice__text {
   flex: 1;
   font-size: 25rpx;

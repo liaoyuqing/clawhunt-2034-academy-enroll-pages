@@ -14,12 +14,26 @@ const RESULT_DIR = join(ROOT, 'pages', 'academy', 'enroll', 'result');
 
 const read = (p) => readFileSync(p, 'utf8');
 
-async function openConfirm(query, { acceptTerms = false, openTerms = false } = {}) {
+async function openConfirm(query, options = {}) {
+  const { acceptTerms = false, openTerms = false, freeze = null } = options;
   const mounted = await mountPage(join(CONFIRM_DIR, 'confirm.ts'));
   mounted.page.onLoad(query);
   await settle();
   if (acceptTerms) mounted.page.onToggleTerms();
   if (openTerms) mounted.page.onOpenTerms();
+  if (freeze === 'loading') mounted.page.setData({ loading: true });
+  if (freeze === 'submitting') {
+    mounted.page.guard.submitting = true;
+    mounted.page.refreshView();
+  }
+  if (freeze === 'submitted') {
+    mounted.page.guard.submitted = true;
+    mounted.page.refreshView();
+  }
+  if (freeze === 'failed') {
+    mounted.page.submitError = '提交未成功：网络连接已中断，请稍后重试';
+    mounted.page.refreshView();
+  }
   const html = renderPage({
     wxml: read(join(CONFIRM_DIR, 'confirm.wxml')),
     wxss: read(join(CONFIRM_DIR, 'confirm.wxss')),
@@ -118,6 +132,61 @@ async function main() {
   check('AC2', '弹层打开后 termsVisible', 'true', sheet.page.data.termsVisible);
   check('AC2', '弹层渲染出须知正文', 'true', sheet.html.includes('报名与名额'));
   check('AC2', '未开弹层时不渲染须知正文', 'false', ent.html.includes('报名与名额'));
+
+  // ---- AC2 补充：提交中 / 已提交 / 加载中 / 提交失败四种确认页状态，各出一张图 ----
+  const loading = await openConfirm({ courseId: 'crs-2f7a41', viewer: 'member' }, { freeze: 'loading' });
+  save('confirm-loading', loading.html, '课期详情加载中（骨架提示）');
+  check('AC2', '加载态展示加载提示', 'true', loading.html.includes('正在加载课期信息'));
+  check('AC2', '加载态不渲染课程卡片', 'false', loading.html.includes('场地'));
+
+  const submitting = await openConfirm(
+    { courseId: 'crs-2f7a41', viewer: 'member' },
+    { acceptTerms: true, freeze: 'submitting' },
+  );
+  save('confirm-submitting', submitting.html, '提交在途：按钮 loading 且置灰，文案变为提交中');
+  check('AC2', '提交中文案', '提交中', submitting.page.data.submitButtonText);
+  check('AC2', '提交中按钮 loading', 'true', submitting.page.data.submitLoading);
+  check('AC2', '提交中按钮不可点', 'true', submitting.page.data.submitDisabled);
+  check('AC2', '提交中截图含提交中文案', 'true', submitting.html.includes('提交中'));
+
+  const submitted = await openConfirm(
+    { courseId: 'crs-2f7a41', viewer: 'member' },
+    { acceptTerms: true, freeze: 'submitted' },
+  );
+  save('confirm-submitted', submitted.html, '提交成功：按钮变已提交并保持不可点');
+  check('AC2', '提交成功文案', '已提交', submitted.page.data.submitButtonText);
+  check('AC2', '提交成功后仍不可点', 'true', submitted.page.data.submitDisabled);
+  check('AC2', '提交成功截图含已提交文案', 'true', submitted.html.includes('已提交'));
+
+  const failedSubmit = await openConfirm(
+    { courseId: 'crs-2f7a41', viewer: 'member' },
+    { acceptTerms: true, freeze: 'failed' },
+  );
+  save('confirm-submit-failed', failedSubmit.html, '提交失败：展示失败原因，按钮恢复可点并变为重新提交');
+  check('AC2', '提交失败展示失败提示', 'true', failedSubmit.page.data.showSubmitError);
+  check('AC2', '提交失败文案含原因', 'true', String(failedSubmit.page.data.submitErrorText).includes('提交未成功'));
+  check('AC2', '提交失败按钮变重新提交', '重新提交', failedSubmit.page.data.submitButtonText);
+  check('AC2', '提交失败按钮恢复可点', 'false', failedSubmit.page.data.submitDisabled);
+  check('AC2', '提交失败截图含失败提示', 'true', failedSubmit.html.includes('提交未成功'));
+  check('AC2', '提交失败不出现提交中文案', 'false', failedSubmit.html.includes('提交中'));
+
+  const freeChecked = await openConfirm(
+    { courseId: 'crs-8c13d9', viewer: 'member' },
+    { acceptTerms: true },
+  );
+  save('confirm-free-checked', freeChecked.html, 'fee_mode=free，已勾选须知，按钮可用，仍无权益提示');
+  check('AC1', '免费课已勾选仍无权益提示', 'false', freeChecked.html.includes('门会籍权益'));
+  check('AC1', '免费课已勾选按钮可点', 'false', freeChecked.page.data.submitDisabled);
+
+  // 弹层铺满下半屏时会盖住底部勾选区，这张图与 shot-04 像素完全一致，
+  // 因此只保留断言、不再重复出一张视觉冗余的截图。
+  const bothSheet = await openConfirm(
+    { courseId: 'crs-2f7a41', viewer: 'member' },
+    { acceptTerms: true, openTerms: true },
+  );
+  check('AC2', '已勾选且弹层展开时勾选态保留', 'true', bothSheet.page.data.termsAccepted);
+  check('AC2', '已勾选且弹层展开时渲染须知正文', 'true', bothSheet.html.includes('报名与名额'));
+  check('AC2', '已勾选且弹层展开时按钮可点', 'false', bothSheet.page.data.submitDisabled);
 
   // ---- AC4：结果页 3 成功态 + 失败态 ----
   const registered = await openResult({ state: 'registered', signup: 'ok', pos: '' });

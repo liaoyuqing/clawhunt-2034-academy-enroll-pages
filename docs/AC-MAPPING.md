@@ -1,13 +1,22 @@
 # 验收点对照表
 
-四条验收点各自的可执行证据位置。所有证据都在本仓库内，命令可复跑。
+四条验收点各自的可执行证据位置。所有证据都在本仓库内，命令可复跑。截图为 15 张，状态断言 63 条，单元测试 45 条。
 
 | 验收点 | 原文要求 | 实现位置 | 证据 | 复跑命令 |
 | --- | --- | --- | --- | --- |
-| AC1 | 权益课与免费课的报名确认页各有截图，权益提示只在权益课出现 | `logic/confirmView.ts` 的 `showEntitlementTip` 分支 | `docs/screens/shot-01-confirm-entitlement-unchecked.png`、`docs/screens/shot-02-confirm-free-unchecked.png`；`docs/checks/ac-states.log` 中 AC1 的 15 条断言 | `npm run check:all` |
-| AC2 | 未勾选《学员须知》时提交按钮不可点 | `logic/submitGuard.ts` 的 `canSubmit`；`confirm.wxml` 的 `disabled="{{submitDisabled}}"` 与 `submit--disabled` 类 | `docs/screens/shot-01-confirm-entitlement-unchecked.png`（置灰不可点）与 `docs/screens/shot-03-confirm-entitlement-checked.png`（勾选后可用）成对；`docs/checks/ac-states.log` 中 AC2 的 12 条断言；`tests/confirmPage.test.mjs` 中「未勾选须知时按钮 disabled，勾选后可点」 | `npm test` |
-| AC3 | 连续快速点击提交 3 次，mock 只收到 1 次请求 | `logic/submitGuard.ts` 的 `runGuardedSubmit` 单飞闸门；`logic/idempotency.ts` 的页面级幂等键 | `tests/rapidClick.test.mjs` 8 条用例；`docs/checks/unit-tests.log` 的 `PASS 连续快速点击提交 3 次，mock 只收到 1 次请求` 与 `SUMMARY total=42 pass=42 fail=0` | `npm test` |
-| AC4 | 结果页三种成功状态与一种失败状态各有截图 | `logic/resultView.ts` 的 `buildResultView` | `docs/screens/shot-06-result-registered.png`、`shot-07-result-waitlisted.png`、`shot-08-result-pending-review.png`、`shot-09-result-failed-quota-full.png`；`shot-10-result-failed-closed.png` 作为第二条失败文案的补充；`docs/checks/ac-states.log` 中 AC4 的 16 条断言 | `npm run check:all` |
+| AC1 | 权益课与免费课的报名确认页各有截图，权益提示只在权益课出现 | `logic/confirmView.ts` 的 `showEntitlementTip` 分支、`logic/format.ts` 的 `formatEntitlementTip` | `docs/screens/shot-01-confirm-entitlement-unchecked.png`（权益课，含提示）与 `docs/screens/shot-02-confirm-free-unchecked.png`（免费课，无提示）成对；`shot-15-confirm-free-checked.png` 为免费课勾选后的对照，同样没有权益提示；`docs/checks/ac-states.log` 中 AC1 的 17 条断言 | `npm run check:all` |
+| AC2 | 未勾选《学员须知》时提交按钮不可点 | `logic/submitGuard.ts` 的 `canSubmit`；`confirm.wxml` 的 `disabled="{{submitDisabled}}"` 与 `submit--disabled` 类 | `docs/screens/shot-01-confirm-entitlement-unchecked.png` 与 `shot-02-confirm-free-unchecked.png`（未勾选，置灰不可点）对 `shot-03-confirm-entitlement-checked.png` 与 `shot-15-confirm-free-checked.png`（勾选后可点）成对；须知以弹层展示见 `shot-04-confirm-terms-sheet.png`；提交在途、已提交、提交失败三个按钮态见 `shot-12` / `shot-13` / `shot-14`；`docs/checks/ac-states.log` 中 AC2 的 30 条断言；`tests/confirmPage.test.mjs` 12 条用例（含「未勾选须知时按钮 disabled，勾选后可点」与「提交失败时展示失败提示并把按钮变回可点的重新提交」） | `npm test`、`npm run check:all` |
+| AC3 | 连续快速点击提交 3 次，mock 只收到 1 次请求 | `logic/submitGuard.ts` 的 `runGuardedSubmit` 单飞闸门；`logic/idempotency.ts` 的页面级幂等键 | `tests/rapidClick.test.mjs` 8 条用例；`docs/checks/unit-tests.log` 的 `PASS 连续快速点击提交 3 次，mock 只收到 1 次请求` 与 `SUMMARY total=45 pass=45 fail=0` | `npm test` |
+| AC4 | 结果页三种成功状态与一种失败状态各有截图 | `logic/resultView.ts` 的 `buildResultView` | `docs/screens/shot-06-result-registered.png`（报名成功）、`shot-07-result-waitlisted.png`（候补成功，位次 3）、`shot-08-result-pending-review.png`（已提交待审核）、`shot-09-result-failed-quota-full.png`（失败，名额已满）；`shot-10-result-failed-closed.png` 为第二条失败文案（报名已截止）的补充证据，证明文案确实按 `signup_state` 取；`docs/checks/ac-states.log` 中 AC4 的 16 条断言 | `npm run check:all` |
+
+## 状态断言的分组明细
+
+| 分组 | 断言条数 | 覆盖的状态页 |
+| --- | --- | --- |
+| AC1 | 17 | `confirm-entitlement-unchecked`、`confirm-free-unchecked`、`confirm-entitlement-checked`、`confirm-free-checked`、`confirm-guest-visitor` |
+| AC2 | 30 | 上列确认页五态，加 `confirm-terms-sheet`、`confirm-loading`、`confirm-submitting`、`confirm-submitted`、`confirm-submit-failed` |
+| AC4 | 16 | `result-registered`、`result-waitlisted`、`result-pending-review`、`result-failed`、`result-failed-closed` |
+| 合计 | 63 | 15 个状态页 |
 
 ## AC3 的负向对照
 
@@ -28,3 +37,4 @@
 | 免费取消小时数为 0 或负数 | 显示「本课期不支持免费取消，请谨慎报名」 | `logic/format.ts` 的 `formatCancelPolicy` |
 | 会员没有企业简称 | 只显示姓名，不留悬空的分隔点 | `logic/format.ts` 的 `formatRegistrant` |
 | 非会员的接口里带了姓名 | 一律忽略，只显示手机号后 4 位 | `logic/format.ts` 的 `formatRegistrant` |
+| 提交请求抛错 | 展示「提交未成功：<原因>」，按钮恢复可点并变为「重新提交」，沿用同一个幂等键 | `confirm.ts` 的 `submit()`、`logic/confirmView.ts` |

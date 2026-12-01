@@ -68,5 +68,40 @@
     "viewport": "390x760",
     "cssPixels": "390x760",
     "bytes": 50321
+  },
+  {
+    "state": "confirm-loading",
+    "file": "docs/screens/shot-11-confirm-loading.png",
+    "viewport": "390x600",
+    "cssPixels": "390x600",
+    "bytes": 11022
+  },
+  {
+    "state": "confirm-submitting",
+    "file": "docs/screens/shot-12-confirm-submitting.png",
+    "viewport": "390x900",
+    "cssPixels": "390x900",
+    "bytes": 166985
+  },
+  {
+    "state": "confirm-submitted",
+    "file": "docs/screens/shot-13-confirm-submitted.png",
+    "viewport": "390x900",
+    "cssPixels": "390x900",
+    "bytes": 167075
+  },
+  {
+    "state": "confirm-submit-failed",
+    "file": "docs/screens/shot-14-confirm-submit-failed.png",
+    "viewport": "390x940",
+    "cssPixels": "390x940",
+    "bytes": 181866
+  },
+  {
+    "state": "confirm-free-checked",
+    "file": "docs/screens/shot-15-confirm-free-checked.png",
+    "viewport": "390x844",
+    "cssPixels": "390x844",
+    "bytes": 145499
   }
 ]

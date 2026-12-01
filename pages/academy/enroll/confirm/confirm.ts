@@ -36,6 +36,8 @@ Page({
     submitDisabled: true,
     submitButtonText: '确认报名',
     submitLoading: false,
+    submitErrorText: null,
+    showSubmitError: false,
   } as ConfirmPageData,
 
   // 非渲染状态：接口数据、提交闸门、幂等键与 mock 客户端。
@@ -43,6 +45,9 @@ Page({
   registrant: null as Registrant | null,
   guard: createGuardState(false),
   idempotencyKey: '',
+  // 上一次提交的失败提示；null 表示没有失败。放在非渲染字段里，
+  // 让 refreshView 在计算视图模型时就拿到它，避免按钮文案与提示错位。
+  submitError: null as string | null,
   enrollClient: createMockEnrollClient({ scenario: 'registered' }),
 
   onLoad(query: ConfirmQuery) {
@@ -73,6 +78,7 @@ Page({
       session: this.session,
       registrant: this.registrant,
       guard: this.guard,
+      submitErrorText: this.submitError,
     });
     this.setData({ ...view, ...extra });
   },
@@ -104,20 +110,30 @@ Page({
   async submit() {
     const session = this.session;
     if (!session) return;
-    const outcome = await runGuardedSubmit(this.guard, this.idempotencyKey, (key) => {
-      // 闸门已把 submitting 置为 true，这里同步刷新，按钮立刻进入 loading 并置灰。
-      this.refreshView();
-      return this.enrollClient.submitEnrollment({
-        idempotencyKey: key,
-        payload: {
-          course_id: session.course_id,
-          session_label: session.session_label,
-          fee_mode: session.fee_mode,
-          terms_version: session.terms_version,
-          terms_accepted: true,
-        },
+    // 每次提交先清掉上一次的失败提示；失败时再由 catch 重新写入。
+    this.submitError = null;
+    let outcome;
+    try {
+      outcome = await runGuardedSubmit(this.guard, this.idempotencyKey, (key) => {
+        // 闸门已把 submitting 置为 true，这里同步刷新，按钮立刻进入 loading 并置灰。
+        this.refreshView();
+        return this.enrollClient.submitEnrollment({
+          idempotencyKey: key,
+          payload: {
+            course_id: session.course_id,
+            session_label: session.session_label,
+            fee_mode: session.fee_mode,
+            terms_version: session.terms_version,
+            terms_accepted: true,
+          },
+        });
       });
-    });
+    } catch (error) {
+      // 网络或服务异常：闸门已在 finally 里复位 submitting，按钮恢复可点并显示「重新提交」。
+      this.submitError = `提交未成功：${(error as Error).message || '请稍后重试'}`;
+      this.refreshView();
+      return null;
+    }
     this.refreshView();
     if (!outcome.dispatched || !outcome.result) return outcome;
     const response = outcome.result;

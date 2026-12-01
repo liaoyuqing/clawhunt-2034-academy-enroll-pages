@@ -1,19 +1,24 @@
 # command: node --import ./tools/ts-hook.mjs tools/build-state-html.mjs
 # cwd: <repo root>
 # exit: 0
-# elapsed_ms: 2804
+# elapsed_ms: 4895
 # ---- stdout ----
 rendered confirm-entitlement-unchecked :: fee_mode=entitlement，未勾选须知
 rendered confirm-free-unchecked :: fee_mode=free，未勾选须知
 rendered confirm-guest-visitor :: 非会员视角：只展示授权手机号后 4 位
 rendered confirm-entitlement-checked :: fee_mode=entitlement，已勾选须知，按钮可用
 rendered confirm-terms-sheet :: 《学员须知》弹层展开
+rendered confirm-loading :: 课期详情加载中（骨架提示）
+rendered confirm-submitting :: 提交在途：按钮 loading 且置灰，文案变为提交中
+rendered confirm-submitted :: 提交成功：按钮变已提交并保持不可点
+rendered confirm-submit-failed :: 提交失败：展示失败原因，按钮恢复可点并变为重新提交
+rendered confirm-free-checked :: fee_mode=free，已勾选须知，按钮可用，仍无权益提示
 rendered result-registered :: registration_state=registered
 rendered result-waitlisted :: registration_state=waitlisted，候补位次 3
 rendered result-pending-review :: registration_state=pending_review
 rendered result-failed :: registration_state=failed，signup_state=quota_full
 rendered result-failed-closed :: registration_state=failed，signup_state=signup_closed
-assertions=43 passed=43 failed=0
+assertions=63 passed=63 failed=0
 
 # ---- stderr ----
 

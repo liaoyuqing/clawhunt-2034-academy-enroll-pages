@@ -14,7 +14,7 @@ logic/                         与 wx 无关的纯逻辑：格式化、幂等键
 mock/                          课期与报名人数据、报名接口 mock（对接点见下）
 tests/                         node:test 单元测试与页面交互测试
 tools/                         TS 解析钩子、小程序运行时替身、WXML 渲染器、截图与检查脚本
-docs/screens/                  10 张真实渲染截图 + INDEX.md 逐张说明
+docs/screens/                  15 张真实渲染截图 + INDEX.md 逐张说明
 docs/checks/                   全部检查的原始日志与机器可读断言
 ```
 
@@ -27,9 +27,9 @@ docs/checks/                   全部检查的原始日志与机器可读断言
 
 ```
 npm install          # 只装 typescript 一个开发依赖
-npm test             # 42 个用例，实测全部通过
+npm test             # 45 个用例，实测全部通过
 npm run typecheck    # strict 模式类型检查，无输出即通过
-npm run states       # 渲染 10 个状态页到 tools/build/
+npm run states       # 渲染 15 个状态页到 tools/build/
 npm run shots        # 截图到 docs/screens/
 npm run layout       # 校验关键元素可见且尺寸非零
 npm run check:all    # 依次跑上面全部步骤，原始日志写 docs/checks/
@@ -45,6 +45,9 @@ npm run check:all    # 依次跑上面全部步骤，原始日志写 docs/checks
 - 需审核的课期展示「提交后需运营审核」。
 - 《学员须知》以底部弹层展示；勾选同意后提交按钮才从置灰变为可用。
 - 提交带 `Idempotency-Key`（页面进入时生成一次 UUID v4，整个流程复用），按钮进入 loading 并置灰，重复点击不会二次提交。
+- 提交异常时展示具体原因，按钮恢复可点并变为「重新提交」，重试仍复用同一个幂等键，不会在服务端产生第二条记录。
+
+确认页被截图覆盖的状态：权益课未勾选、免费课未勾选、权益课已勾选、须知弹层展开、非会员视角、详情加载中、提交在途、提交成功（跳转前）、提交失败、免费课已勾选，共 10 个。
 
 页面 query 参数（用于演示不同入口，不改变任何判定逻辑）：
 
@@ -86,15 +89,15 @@ npm run check:all    # 依次跑上面全部步骤，原始日志写 docs/checks
 | 日志 | 内容 | 实测 |
 | --- | --- | --- |
 | `docs/checks/typecheck.log` | `tsc --noEmit`（strict） | exit=0 |
-| `docs/checks/unit-tests.log` | `node --test tests/` | total=42 pass=42 fail=0 exit=0 |
-| `docs/checks/state-render.log` | 10 个状态页渲染 + 43 条界面断言 | assertions=43 passed=43 failed=0 exit=0 |
-| `docs/checks/screenshots.log` | 10 张截图 | shots=10 exit=0 |
-| `docs/checks/layout.log` | 10 个状态页关键元素几何校验 | states=10 problems=0 exit=0 |
+| `docs/checks/unit-tests.log` | `node --test tests/` | total=45 pass=45 fail=0 exit=0 |
+| `docs/checks/state-render.log` | 15 个状态页渲染 + 63 条界面断言 | assertions=63 passed=63 failed=0 exit=0 |
+| `docs/checks/screenshots.log` | 15 张截图 | shots=15 exit=0 |
+| `docs/checks/layout.log` | 15 个状态页关键元素几何校验 | states=15 problems=0 exit=0 |
 | `docs/checks/summary.log` | 上述步骤汇总 | steps=5 failed=0 |
 
 ## 截图与取证方式
 
-`docs/screens/` 下 10 张 PNG 是真实渲染结果：`tools/build-state-html.mjs` 用工程内真正的 `.wxml` / `.wxss` 和真正的页面逻辑渲染出 HTML，`tools/render-states.py` 再用本机 Microsoft Edge（Chromium 内核，Playwright 无头驱动）在 390 宽视口、2 倍像素密度下截图。逐张对应的状态与生成命令见 `docs/screens/INDEX.md`。
+`docs/screens/` 下 15 张 PNG 是真实渲染结果：`tools/build-state-html.mjs` 用工程内真正的 `.wxml` / `.wxss` 和真正的页面逻辑渲染出 HTML，`tools/render-states.py` 再用本机 Microsoft Edge（Chromium 内核，Playwright 无头驱动）在 390 宽视口、2 倍像素密度下截图。逐张对应的状态与生成命令见 `docs/screens/INDEX.md`。
 
 本次交付环境里微信开发者工具的桌面进程无法启动（Electron 在启动阶段崩溃），所以没有用模拟器截图。渲染链路消费的是同一份模板、同一份样式、同一份状态归约结果，判定路径没有旁路。装好开发者工具的机器上，用 `docs/README-RUN.md` 的步骤导入本工程即可在模拟器里看到同样的界面。
 
