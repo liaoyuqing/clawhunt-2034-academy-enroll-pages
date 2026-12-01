@@ -135,7 +135,7 @@ npm run evidence -- --ws ws://<IDE 自动端口>
 - `tools/sim-evidence.mjs` 通过 `miniprogram-automator` 连接开发者工具的自动化通道，对每个状态单独开会话：`reLaunch` 打开带参数的页面 → 用真实 `tap` 复现点击 → 读页面实例上的 `data` 做断言 → `screenshot` 落图。
 - 16 张 PNG 均为 488×1052，是模拟器的真实输出，没有做过裁切或重绘。逐张对应的状态、断言与生成命令见 `docs/screens/INDEX.md`。
 
-AC3「连续快速点击只发一次请求」除了单元测试，还在模拟器里做了页面级复现：同一批次连点 3 次提交按钮（三次 `tap` 间隔 2~12ms），随后三个时间点读数都是 `callCount=1`，三次读到的 `Idempotency-Key` 也一致，原始数字在 `docs/checks/sim-evidence.json` 的 `rapidClick` 字段与 `docs/checks/sim-evidence.log`。
+AC3「连续快速点击只发一次请求」除了单元测试，还在模拟器里做了页面级复现：同一批次连点 3 次提交按钮（三次 `tap` 合计 17ms），随后三个时间点读数都是 `callCount=1`，三次读到的 `Idempotency-Key` 也一致，原始数字在 `docs/checks/sim-evidence.json` 的 `rapidClick` 字段与 `docs/checks/sim-evidence.log`。
 
 ## 数据与保密
 

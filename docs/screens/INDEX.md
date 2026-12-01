@@ -20,7 +20,7 @@
 | shot-07 | [shot-07-confirm-submitting.png](shot-07-confirm-submitting.png) | 确认页 | 提交中 | 按钮进入加载态并置灰，文案「提交中」，mock 时延拉长到 30 秒保证截图时请求仍在途 | AC2 / AC3 |
 | shot-07b | [shot-07b-result-after-submit.png](shot-07b-result-after-submit.png) | 结果页 | 提交成功后跳转 | 同一条流程走到底：提交成功自动进入结果页并渲染「报名成功」 | AC2 / AC4 |
 | shot-08 | [shot-08-confirm-submit-failed.png](shot-08-confirm-submit-failed.png) | 确认页 | 提交失败 | 展示「提交未成功：网络连接已中断，请稍后重试」，按钮恢复为可点的「重新提交」 | AC2 |
-| shot-09 | [shot-09-confirm-rapid-click-settled.png](shot-09-confirm-rapid-click-settled.png) | 确认页 | 连点 3 次后 | 按钮停在「提交中」，mock 只收到 1 次请求；连点间隔 2~12ms | AC3 |
+| shot-09 | [shot-09-confirm-rapid-click-settled.png](shot-09-confirm-rapid-click-settled.png) | 确认页 | 连点 3 次后 | 按钮停在「提交中」，mock 只收到 1 次请求；三次连点合计 17ms | AC3 |
 | shot-10 | [shot-10-result-registered.png](shot-10-result-registered.png) | 结果页 | registered | 「报名成功」+ 订阅课前提醒卡片与「订阅课前提醒」按钮 | AC4 |
 | shot-11 | [shot-11-result-registered-subscribed.png](shot-11-result-registered-subscribed.png) | 结果页 | registered · 已订阅 | 点过订阅后按钮变灰显示「已开启课前提醒」 | AC4 |
 | shot-12 | [shot-12-result-waitlisted.png](shot-12-result-waitlisted.png) | 结果页 | waitlisted | 「候补成功」+ 候补位次徽标「候补位次 第 3 位」 | AC4 |
